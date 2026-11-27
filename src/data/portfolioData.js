@@ -1,6 +1,6 @@
 import bookRecommendationImg from "../Assets/Projects/book-recommendation.jpg";
 import portpilotImg from "../Assets/Projects/portpilot.jpg";
-import resumePdf from "../Assets/Resume/Siddharth_resume.pdf";
+import resumePdf from "../Assets/Resume/resume.pdf";
 import profilePicture from "../Assets/profile_picture.jpeg";
 
 export const PROFILE = {
