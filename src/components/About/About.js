@@ -1,57 +1,79 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import Particle from "../Particle";
+import { ABOUT_DATA, PROFILE } from "../../data/portfolioData";
 import Github from "./Github";
-import Techstack from "./Techstack";
-import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
-import Toolstack from "./Toolstack";
+import SkillsSection from "../Skills/SkillsSection";
+
+function AboutSection({ standalone = false, showCalendar = true }) {
+  return (
+    <section
+      id="about"
+      className={`eng-section ${standalone ? "eng-section-compact" : ""}`}
+      aria-labelledby="about-heading"
+    >
+      <div className="eng-container">
+        <div className="section-header">
+          <span className="section-eyebrow">Background</span>
+          {standalone ? (
+            <h1 id="about-heading" className="section-title">
+              About
+            </h1>
+          ) : (
+            <h2 id="about-heading" className="section-title">
+              About
+            </h2>
+          )}
+          <p className="section-subtitle">{ABOUT_DATA.heading}</p>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-prose">
+            {ABOUT_DATA.paragraphs.map((para) => (
+              <p key={para} style={{ margin: 0 }}>
+                {para}
+              </p>
+            ))}
+          </div>
+
+          <aside className="about-facts-card" aria-label="Engineer Summary">
+            <div className="about-profile-row">
+              <img
+                src={PROFILE.profilePicture}
+                alt={PROFILE.name}
+                className="about-avatar"
+              />
+              <div>
+                <div style={{ fontWeight: 600, color: "var(--text-primary)" }}>
+                  {PROFILE.name}
+                </div>
+                <div style={{ fontSize: "0.84rem", color: "var(--accent-light)" }}>
+                  {PROFILE.role}
+                </div>
+              </div>
+            </div>
+
+            {ABOUT_DATA.facts.map((fact) => (
+              <div key={fact.label} className="fact-row">
+                <span className="fact-label">{fact.label}</span>
+                <span className="fact-value">{fact.value}</span>
+              </div>
+            ))}
+          </aside>
+        </div>
+
+        {showCalendar && <Github />}
+      </div>
+    </section>
+  );
+}
 
 function About() {
   return (
     <>
-      {" "}
-      <Particle />
-      <Container fluid className="about-section">
-        <Container>
-          <Row style={{ justifyContent: "center", padding: "10px" }}>
-            <Col
-              md={7}
-              style={{
-                justifyContent: "center",
-                paddingTop: "30px",
-                paddingBottom: "50px",
-              }}
-            >
-              <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-                Know Who <strong className="purple">I Am</strong>
-              </h1>
-              <Aboutcard />
-            </Col>
-            <Col
-              md={5}
-              style={{ paddingTop: "120px", paddingBottom: "50px" }}
-              className="about-img"
-            >
-              <img src={laptopImg} alt="about" className="img-fluid" />
-            </Col>
-          </Row>
-          <h1 className="project-heading">
-            Professional <strong className="purple">Skillset </strong>
-          </h1>
-
-          <Techstack />
-
-          <h1 className="project-heading">
-            <strong className="purple">Tools</strong> I use
-          </h1>
-          <Toolstack />
-
-          <Github />
-        </Container>
-      </Container>
+      <AboutSection standalone showCalendar />
+      <SkillsSection />
     </>
   );
 }
 
+export { AboutSection };
 export default About;

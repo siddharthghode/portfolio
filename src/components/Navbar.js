@@ -1,124 +1,122 @@
-import React, { useState, useEffect } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import logo from "../Assets/logo.png";
-import Button from "react-bootstrap/Button";
-import { Link } from "react-router-dom";
-import { CgGitFork } from "react-icons/cg";
-import {
-  AiFillStar,
-  AiFillGithub,
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
+import React, { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { AiFillGithub, AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { FiFileText } from "react-icons/fi";
+import { PROFILE } from "../data/portfolioData";
 
-import { CgFileDocument } from "react-icons/cg";
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Projects", to: "/projects" },
+  { label: "Engineering", to: "/engineering" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 function NavBar() {
-  const [expand, updateExpanded] = useState(false);
-  const [navColour, updateNavbar] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
-    }
-  }
-
-  useEffect(() => {
-    window.addEventListener("scroll", scrollHandler);
-    return () => window.removeEventListener("scroll", scrollHandler);
-  }, []);
+  const closeMenu = () => setMobileOpen(false);
 
   return (
-    <Navbar
-      expanded={expand}
-      fixed="top"
-      expand="md"
-      className={navColour ? "sticky" : "navbar"}
-    >
-      <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          <img src={logo} className="img-fluid logo" alt="brand" />
-        </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
+    <header className="eng-navbar">
+      <div className="eng-container eng-navbar-inner">
+        <Link to="/" className="eng-brand" onClick={closeMenu}>
+          <span className="eng-brand-mark" aria-hidden="true">
+            {PROFILE.initials}
+          </span>
+          <span>{PROFILE.name}</span>
+        </Link>
+
+        <nav className="eng-nav-links" aria-label="Main Navigation">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `eng-nav-link ${isActive ? "active" : ""}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="eng-nav-actions">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-eng btn-eng-ghost btn-eng-sm"
+            aria-label="Siddharth Ghode on GitHub"
+          >
+            <AiFillGithub size={16} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+          <Link
+            to="/resume"
+            className="btn-eng btn-eng-secondary btn-eng-sm"
+          >
+            <FiFileText size={15} aria-hidden="true" />
+            <span>Resume</span>
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="eng-mobile-toggle"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((prev) => !prev)}
+        >
+          {mobileOpen ? <AiOutlineClose size={18} /> : <AiOutlineMenu size={18} />}
+        </button>
+      </div>
+
+      <div className={`eng-mobile-menu ${mobileOpen ? "open" : ""}`}>
+        {NAV_ITEMS.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.to === "/"}
+            onClick={closeMenu}
+            className={({ isActive }) =>
+              `eng-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            {item.label}
+          </NavLink>
+        ))}
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            marginTop: "8px",
+            paddingTop: "10px",
+            borderTop: "1px solid var(--border-subtle)",
           }}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                Projects
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/resume"
-                onClick={() => updateExpanded(false)}
-              >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                href="https://github.com/siddharthghode"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <AiFillGithub style={{ marginBottom: "2px" }} /> GitHub
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item className="fork-btn">
-              <Button
-                href="https://github.com/siddharthghode"
-                target="_blank"
-                className="fork-btn-inner"
-              >
-                <CgGitFork style={{ fontSize: "1.2em" }} />{" "}
-                <AiFillStar style={{ fontSize: "1.1em" }} />
-              </Button>
-            </Nav.Item>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+          <Link
+            to="/resume"
+            onClick={closeMenu}
+            className="btn-eng btn-eng-secondary btn-eng-sm"
+          >
+            <FiFileText size={15} aria-hidden="true" />
+            <span>Resume</span>
+          </Link>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="btn-eng btn-eng-ghost btn-eng-sm"
+          >
+            <AiFillGithub size={16} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }
 

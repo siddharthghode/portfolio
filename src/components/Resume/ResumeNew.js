@@ -1,69 +1,106 @@
 import React, { useState, useEffect } from "react";
-import { Container, Row } from "react-bootstrap";
-import Button from "react-bootstrap/Button";
-import Particle from "../Particle";
 import { AiOutlineDownload } from "react-icons/ai";
+import { FiExternalLink } from "react-icons/fi";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
-
-import ResumePDF from "../../Assets/Resume/Siddharth_resume.pdf";
+import { PROFILE } from "../../data/portfolioData";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 function ResumeNew() {
-  const [width, setWidth] = useState(1200);
+  const [width, setWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 1200
+  );
   const [numPages, setNumPages] = useState(null);
+  const [pdfError, setPdfError] = useState(false);
 
   useEffect(() => {
-    setWidth(window.innerWidth);
+    const onResize = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  const pageWidth = width > 900 ? 780 : Math.max(width - 64, 280);
+
   return (
-    <Container fluid className="resume-section">
-      <Particle />
-
-      <Row style={{ justifyContent: "center", position: "relative" }}>
-        <Button
-          variant="primary"
-          href={ResumePDF}
-          target="_blank"
-          rel="noreferrer"
-          style={{ maxWidth: "250px" }}
+    <section
+      className="eng-section eng-section-compact"
+      aria-labelledby="resume-heading"
+    >
+      <div className="eng-container">
+        <div
+          className="section-header"
+          style={{
+            flexDirection: "row",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "16px",
+          }}
         >
-          <AiOutlineDownload />
-          &nbsp;Download Resume
-        </Button>
-      </Row>
+          <div>
+            <span className="section-eyebrow">Curriculum Vitae</span>
+            <h1 id="resume-heading" className="section-title">
+              Resume
+            </h1>
+            <p className="section-subtitle">
+              Siddharth Ghode — Backend &amp; Full-Stack Software Engineer
+            </p>
+          </div>
 
-      <Row className="resume">
-        <Document
-          file={ResumePDF}
-          className="d-flex justify-content-center flex-column align-items-center"
-          onLoadSuccess={({ numPages }) => setNumPages(numPages)}
-        >
-          {Array.from({ length: numPages }, (_, i) => (
-            <Page
-              key={i + 1}
-              pageNumber={i + 1}
-              scale={width > 786 ? 1.7 : 0.6}
-            />
-          ))}
-        </Document>
-      </Row>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+            <a
+              href={PROFILE.resumePdf}
+              download={PROFILE.resumeFileName}
+              className="btn-eng btn-eng-primary"
+            >
+              <AiOutlineDownload size={16} aria-hidden="true" />
+              <span>Download PDF</span>
+            </a>
+            <a
+              href={PROFILE.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-eng btn-eng-secondary"
+            >
+              <FiExternalLink size={15} aria-hidden="true" />
+              <span>Open in New Tab</span>
+            </a>
+          </div>
+        </div>
 
-      <Row style={{ justifyContent: "center", position: "relative" }}>
-        <Button
-          variant="primary"
-          href={ResumePDF}
-          target="_blank"
-          rel="noreferrer"
-          style={{ maxWidth: "250px" }}
-        >
-          <AiOutlineDownload />
-          &nbsp;Download Resume
-        </Button>
-      </Row>
-    </Container>
+        <div className="resume-viewer-card">
+          {!pdfError ? (
+            <Document
+              file={PROFILE.resumePdf}
+              onLoadSuccess={({ numPages: count }) => setNumPages(count)}
+              onLoadError={() => setPdfError(true)}
+              loading={
+                <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+                  Loading resume preview...
+                </p>
+              }
+            >
+              {numPages &&
+                Array.from({ length: numPages }, (_, i) => (
+                  <div
+                    key={i + 1}
+                    className="resume-pdf-page"
+                    style={{ marginBottom: i + 1 < numPages ? "16px" : 0 }}
+                  >
+                    <Page pageNumber={i + 1} width={pageWidth} />
+                  </div>
+                ))}
+            </Document>
+          ) : (
+            <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+              Inline preview unavailable. Use the Download PDF or Open in New Tab
+              buttons above to view the resume.
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

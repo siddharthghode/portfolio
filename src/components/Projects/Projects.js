@@ -1,67 +1,76 @@
-import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import React, { useState } from "react";
+import { PROJECTS } from "../../data/portfolioData";
 import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
 
-import bookRecommendation from "../../Assets/Projects/book-recommendation.jpg";
-import portfolio from "../../Assets/Projects/portfolio.jpg";
-import portpilot from "../../Assets/Projects/portpilot.jpg";
+const CATEGORIES = [
+  "All",
+  "Backend & Full-Stack",
+  "Systems & CLI",
+  "Backend & Databases",
+  "Infrastructure",
+  "AI Engineering",
+];
 
-function Projects() {
+function Projects({ standalone = false }) {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredProjects =
+    selectedCategory === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === selectedCategory);
+
   return (
-    <Container fluid className="project-section">
-      <Particle />
+    <section
+      id="projects"
+      className={`eng-section ${standalone ? "eng-section-compact" : ""}`}
+      aria-labelledby="projects-heading"
+    >
+      <div className="eng-container">
+        <div className="section-header">
+          <span className="section-eyebrow">Selected Engineering Work</span>
+          {standalone ? (
+            <h1 id="projects-heading" className="section-title">
+              Projects &amp; Case Studies
+            </h1>
+          ) : (
+            <h2 id="projects-heading" className="section-title">
+              Projects &amp; Case Studies
+            </h2>
+          )}
+          <p className="section-subtitle">
+            Systems across backend APIs, PostgreSQL concurrency and administration,
+            Linux process tooling, Kubernetes infrastructure, and developer agents.
+            Open any project for full architecture, schema design, and QA details.
+          </p>
+        </div>
 
-      <Container>
-        <h1 className="project-heading">
-          My Recent <strong className="purple">Projects</strong>
-        </h1>
+        <div className="filter-bar" role="group" aria-label="Filter projects by domain">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              className={`filter-btn ${
+                selectedCategory === category ? "active" : ""
+              }`}
+              aria-pressed={selectedCategory === category}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
-        <p style={{ color: "white" }}>
-          Here are some of the projects I've built to strengthen my skills in
-          Full Stack Development, Backend Engineering, and Software Development.
-        </p>
-
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-
-          {/* PortPilot: Linux Port & Process CLI */}
-          <Col md={4} className="project-card">
+        <div className="projects-grid">
+          {filteredProjects.map((project, index) => (
             <ProjectCard
-              imgPath={portpilot}
-              isBlog={false}
-              title="PortPilot — Linux Port & Process CLI"
-              description="A production-grade Linux command-line developer utility engineered to detect network socket collisions, inspect process tree metadata via kernel Netlink and procfs, safely terminate conflicting ports with fail-safe signal escalation (PID 1 protection, SIGTERM grace period), and validate Docker Compose port bindings before container startup."
-              ghLink="https://github.com/siddharthghode/PortPilot"
+              key={project.slug}
+              project={project}
+              featured={selectedCategory === "All" && index === 0}
             />
-          </Col>
-
-          {/* Book Recommendation System */}
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={bookRecommendation}
-              isBlog={false}
-              title="Book Recommendation System"
-              description="A full-stack library management and recommendation platform built using Django REST Framework and React. Features JWT authentication, role-based access, PostgreSQL, and a hybrid recommendation engine using TF-IDF and collaborative filtering."
-              ghLink="https://github.com/siddharthghode/Recommondation_system"
-              demoLink="https://recommondation-system-1.onrender.com"
-            />
-          </Col>
-
-          {/* Portfolio */}
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={portfolio}
-              isBlog={false}
-              title="Personal Portfolio"
-              description="A modern, responsive developer portfolio built using React and Bootstrap to showcase projects, technical skills, resume, and contact information."
-              ghLink="https://github.com/siddharthghode/portfolio"
-              demoLink="YOUR_PORTFOLIO_LINK"
-            />
-          </Col>
-
-        </Row>
-      </Container>
-    </Container>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
