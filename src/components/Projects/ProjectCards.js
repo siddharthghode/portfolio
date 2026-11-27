@@ -11,6 +11,19 @@ function ProjectCard({ project, featured = false }) {
       className={`project-card-eng ${featured ? "featured-span" : ""}`}
       aria-labelledby={`project-title-${project.slug}`}
     >
+      {!featured && project.screenshot && (
+        <Link
+          to={`/projects/${project.slug}`}
+          className="project-card-banner"
+          aria-label={`View ${project.title} case study`}
+        >
+          <img
+            src={project.screenshot}
+            alt={project.screenshotAlt || project.title}
+            loading="lazy"
+          />
+        </Link>
+      )}
       <div className="project-card-body">
         <div className="project-card-top">
           <span className="project-num">PROJECT {project.number}</span>

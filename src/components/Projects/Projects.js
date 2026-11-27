@@ -2,14 +2,7 @@ import React, { useState } from "react";
 import { PROJECTS } from "../../data/portfolioData";
 import ProjectCard from "./ProjectCards";
 
-const CATEGORIES = [
-  "All",
-  "Backend & Full-Stack",
-  "Systems & CLI",
-  "Backend & Databases",
-  "Infrastructure",
-  "AI Engineering",
-];
+const CATEGORIES = ["All", ...new Set(PROJECTS.map((p) => p.category))];
 
 function Projects({ standalone = false }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -38,9 +31,10 @@ function Projects({ standalone = false }) {
             </h2>
           )}
           <p className="section-subtitle">
-            Systems across backend APIs, PostgreSQL concurrency and administration,
-            Linux process tooling, Kubernetes infrastructure, and developer agents.
-            Open any project for full architecture, schema design, and QA details.
+            Systems across backend APIs, PostgreSQL concurrency control, stateful
+            JWT session security, Linux process tooling, and Kubernetes
+            infrastructure. Open any project for full architecture, schema
+            design, and QA details.
           </p>
         </div>
 

@@ -27,10 +27,10 @@ const CORE_SYSTEMS_INDEX = [
     to: "/projects/portpilot",
   },
   {
-    title: "Database Engineering",
-    tag: "PostgreSQL · Redis",
-    desc: "select_for_update() row locking, pooling, EXPLAIN ANALYZE",
-    to: "/projects/postgresql-cli-manager",
+    title: "Auth & Session Security",
+    tag: "JWT · SHA-256 · RBAC",
+    desc: "13 DRF endpoints, hashed session keys, instant revocation & audit logs",
+    to: "/projects/portfoliohub",
   },
   {
     title: "Containers & Kubernetes",

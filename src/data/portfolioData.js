@@ -1,5 +1,7 @@
-import bookRecommendationImg from "../Assets/Projects/book-recommendation.jpg";
+import libraryPlatformImg from "../Assets/Projects/library-platform.jpg";
 import portpilotImg from "../Assets/Projects/portpilot.jpg";
+import portfoliohubImg from "../Assets/Projects/portfoliohub.jpg";
+import kubepulseImg from "../Assets/Projects/kubepulse.jpg";
 import resumePdf from "../Assets/Resume/resume.pdf";
 import profilePicture from "../Assets/profile_picture.jpeg";
 
@@ -48,9 +50,9 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/siddharthghode/Recommondation_system",
     liveUrl: "https://recommondation-system-1.onrender.com",
-    screenshot: bookRecommendationImg,
+    screenshot: libraryPlatformImg,
     screenshotAlt:
-      "University Library Management & Recommendation Platform interface",
+      "Library Management System and Book Recommendation Platform showcase banner",
     overview:
       "A full-stack university library management and book recommendation system built across five modular Django applications (accounts, books, borrows, analytics, and messaging) paired with a React 19 frontend. It enforces strict academic department isolation, multi-stage authentication, concurrency-safe book borrowing, and personalized recommendations across a 6,810-book catalog.",
     problemStatement:
@@ -313,125 +315,143 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "postgresql-cli-manager",
+    slug: "portfoliohub",
     number: "03",
-    category: "Backend & Databases",
-    title: "PostgreSQL CLI Manager",
-    shortTitle: "PostgreSQL CLI Manager",
+    category: "Backend & Full-Stack",
+    title: "PortfolioHub — Full-Stack Portfolio Management Platform",
+    shortTitle: "PortfolioHub",
     tagline:
-      "Python-driven PostgreSQL administration CLI for pooled transactions, index management, EXPLAIN ANALYZE diagnostics, CSV I/O, and backups.",
+      "Full-stack portfolio management platform with 13 DRF endpoints, stateful SHA-256 JWT sessions, per-device tracking, and security event auditing.",
     summary:
-      "Command-line database administration tool built with Python, Psycopg, Docker, and pytest covering schema administration, parameterized CRUD, transaction lifecycle control, query plan inspection, and backup/restore workflows.",
+      "Django REST Framework and React 19 platform featuring 13 REST endpoints for portfolio/project CRUD, media uploads, pagination, search, and ordering, paired with stateful JWT session revocation and 8-event audit logging.",
     techStack: [
       "Python",
-      "PostgreSQL",
-      "Psycopg",
-      "Docker",
-      "pytest",
-      "SQL",
+      "Django REST Framework",
+      "React 19",
+      "SQLite",
+      "JWT",
+      "Axios",
+      "Tailwind CSS",
     ],
     highlights: [
-      "Psycopg connection pooling & transaction control",
-      "EXPLAIN & EXPLAIN ANALYZE query plan inspection",
-      "Index management & schema administration",
-      "CSV import/export & backup/restore workflows",
+      "13 DRF endpoints (CRUD, uploads, search, pagination)",
+      "SHA-256 hashed session keys & instant token revocation",
+      "Per-device session tracking & 8-event security audit log",
+      "React 19 protected routes & Axios token-refresh interceptors",
     ],
-    githubUrl: "https://github.com/siddharthghode",
-    githubNote: "Source repository is not publicly hosted in the local workspace.",
+    githubUrl: "https://github.com/siddharthghode/portfolio_management",
     liveUrl: null,
-    screenshot: null,
+    screenshot: portfoliohubImg,
+    screenshotAlt:
+      "PortfolioHub active device sessions, security audit log, and DRF architecture banner",
     overview:
-      "A Python command-line database utility built on Psycopg and PostgreSQL to streamline day-to-day database administration, query performance diagnostics, transactional operations, bulk CSV data movement, and backup/restore operations inside containerized development workflows.",
+      "PortfolioHub (portfolio_management) is a full-stack portfolio management platform built with Django 5.1 / DRF and React 19. Beyond portfolio and project CRUD with media uploads, it implements a stateful session management layer on top of stateless JWTs so users can inspect active devices, detect new logins, audit security events, and revoke sessions immediately.",
     problemStatement:
-      "Routine database engineering tasks—inspecting slow query plans, validating index effectiveness, executing safe multi-step transactional writes, importing/exporting CSV datasets, and running repeatable backups—often require switching between ad-hoc psql scripts and manual shell pipelines without pooled connection hygiene or automated test coverage.",
+      "Standard stateless JWT access tokens cannot be revoked prior to expiry if a device is lost or compromised. A user-facing platform managing personal profiles, resumes, and project media needs instant session revocation and device visibility without abandoning JWT ergonomics on the frontend.",
     goals: [
-      "Provide a unified CLI for PostgreSQL schema administration and parameterized CRUD operations.",
-      "Ensure safe transaction management with explicit commit/rollback boundaries and connection pooling.",
-      "Surface query execution plans via EXPLAIN and EXPLAIN ANALYZE to diagnose sequential scans and bottlenecks.",
-      "Support reliable CSV import/export and backup/restore workflows.",
-      "Validate database behaviors with automated pytest tests against Dockerized PostgreSQL.",
+      "Expose clean DRF endpoints for single-user portfolio management and multi-project CRUD with FileField/ImageField uploads.",
+      "Support pagination, search, filtering, and ordering across project listings.",
+      "Couple JWTs with server-side session records using SHA-256 hashed session keys so tokens can be revoked instantaneously.",
+      "Track per-device metadata (device type, browser, OS, IP) and record security audit events across authentication flows.",
+      "Automate frontend JWT refresh and protected/guest route guards in React 19.",
     ],
     architecture: {
       summary:
-        "Layered CLI architecture connecting command dispatchers to a Psycopg connection pool, transactional query executor, diagnostic planner, and import/backup adapters.",
+        "React 19 SPA (React Router v7, Axios refresh interceptors, Tailwind CSS 4) communicating with a Django REST Framework API secured by custom SessionJWTAuthentication and IsOwner permissions over SQLite.",
       nodes: [
         {
-          layer: "CLI Layer",
-          name: "Command Dispatcher",
-          detail: "Admin, CRUD, index, explain, CSV I/O, and backup commands",
+          layer: "Client SPA",
+          name: "React 19 + Vite + Tailwind 4",
+          detail: "ProtectedRoute/GuestRoute layout tree, Axios 401 refresh queue",
         },
         {
-          layer: "Connection Layer",
-          name: "Psycopg Connection Pool",
-          detail: "Managed pool checkout/return with transaction context guards",
+          layer: "Auth Layer",
+          name: "SessionJWTAuthentication",
+          detail: "Validates JWT sid claim against active UserSession in DB",
         },
         {
-          layer: "Query & Tuning",
-          name: "SQL Executor & EXPLAIN Analyzer",
-          detail: "Parameterized CRUD, index DDL, EXPLAIN ANALYZE plan output",
+          layer: "API Layer",
+          name: "Django 5.1 / DRF (13 Endpoints)",
+          detail: "Portfolio, Project, UserSession, SecurityEvent ViewSets + Auth",
         },
         {
-          layer: "Data & Recovery",
-          name: "CSV & Backup/Restore Engine",
-          detail: "Tabular CSV import/export and PostgreSQL dump/restore flows",
+          layer: "Persistence",
+          name: "SQLite (UUID + Indexed Sessions)",
+          detail: "SHA-256 session_key_hash, UserSession, SecurityEvent audit table",
         },
       ],
       flows: [
-        "Pooled Execution: CLI acquires a connection from the Psycopg pool -> opens explicit transaction context -> commits on success or rolls back on error.",
-        "Query Diagnostics: Accepts target SQL -> runs EXPLAIN / EXPLAIN ANALYZE -> surfaces scan nodes, row estimates, and execution timings for index tuning.",
-        "Data Lifecycle: Streams CSV records into/out of tables and orchestrates database backup and restore operations against Dockerized PostgreSQL.",
+        "Login & Session Creation: Generates 32-byte random session key -> stores SHA-256 hash in UserSession -> embeds hash in JWT sid claim -> logs NEW_DEVICE_OBSERVED / LOGIN_SUCCESS.",
+        "Per-Request Verification: SessionJWTAuthentication extracts sid -> verifies UserSession.is_active (unrevoked and unexpired) -> throttles last_seen_at writes (60s window).",
+        "Instant Revocation: POST /api/sessions/<uuid>/revoke/ or /revoke-others/ sets revoked_at inside transaction.atomic() -> subsequent requests or token refreshes fail immediately with HTTP 401.",
       ],
     },
     keyFeatures: [
-      "Database administration commands for inspecting databases, schemas, tables, and constraints.",
-      "Parameterized CRUD operations preventing SQL injection while supporting structured CLI inputs.",
-      "Explicit transaction management ensuring atomic multi-statement execution and automatic rollback on failure.",
-      "Psycopg connection pooling to reuse database connections cleanly across sequential CLI operations.",
-      "Index management workflows to create, inspect, and drop indexes during schema tuning.",
-      "EXPLAIN and EXPLAIN ANALYZE query plan inspection for identifying sequential scans and execution cost.",
-      "CSV import and export pipelines for bulk table loading and data extraction.",
-      "Backup and restore utilities paired with Dockerized PostgreSQL and automated pytest verification.",
+      "13 DRF endpoints covering registration, login, token refresh, logout, profile, portfolio CRUD, project CRUD, active sessions, and security event logs.",
+      "Portfolio and Project ViewSets supporting media uploads (FileField for resumes, ImageField for profile and project screenshots), page-number pagination, search, filtering, and ordering.",
+      "Object-level ownership enforcement via custom IsOwner permission preventing cross-user access.",
+      "Stateful JWT session management storing SHA-256 hashed session keys (session_key_hash) so raw session identifiers are never persisted.",
+      "Per-device session tracking parsing User-Agent into device type, browser, OS, and client IP, with single-session and 'revoke all other sessions' controls.",
+      "Security audit logging recording 8 event types (LOGIN_SUCCESS, LOGIN_FAILED, LOGOUT, SESSION_REVOKED, SESSION_REVOKE_OTHERS, NEW_DEVICE_OBSERVED, TOKEN_REFRESH, REFRESH_REJECTED).",
+      "React 19 frontend with React Router layout routes (ProtectedRoute / GuestRoute), active sessions console, and Axios interceptors with queued single-flight token refresh.",
+      "Linux dual-process bash supervisor script (./start) managing concurrent Django and Vite processes with POSIX signal trapping.",
     ],
     implementation: [
-      "Connection Pooling & Transactions: Uses Psycopg connection pooling so commands borrow and return connections deterministically, wrapping multi-statement mutations inside explicit transaction blocks with rollback safety.",
-      "Performance & Index Tooling: Integrates EXPLAIN and EXPLAIN ANALYZE directly into the CLI workflow alongside index creation/inspection commands so schema changes can be measured immediately.",
-      "Bulk I/O & Recovery: Implements CSV import/export routines and backup/restore wrappers compatible with containerized PostgreSQL environments via Docker.",
+      "Stateful JWT Validation (accounts/authentication.py & tokens.py): Custom SessionAccessToken and SessionRefreshToken embed the hashed session key as a sid claim. On every request, SessionJWTAuthentication validates the JWT signature and checks UserSession.is_active in the database, throttling last_seen_at updates to once per 60 seconds.",
+      "Cryptographic Session Keys & UA Parsing (accounts/session_utils.py): Uses secrets.token_hex(32) for session keys, stores only hashlib.sha256(...).hexdigest() in UserSession.session_key_hash, and parses device fingerprints while detecting Brave via X-Client-Browser.",
+      "Atomic Multi-Device Revocation (accounts/views.py): UserSessionViewSet.revoke_others wraps bulk revocation in transaction.atomic() and logs SESSION_REVOKE_OTHERS, while TokenRefreshView rejects refreshes for revoked sessions and logs REFRESH_REJECTED.",
+      "Frontend Refresh Queue (frontend/src/api/axiosInstance.js): Proactive expiry check (30s window) and reactive 401 response interceptor share a single in-flight refreshPromise to prevent concurrent refresh storms.",
     ],
     databaseDesign: {
-      engine: "PostgreSQL (via Psycopg + Docker)",
+      engine: "SQLite (Indexed UUIDs & Relational FKs)",
       notes:
-        "Operates directly against PostgreSQL user schemas, catalog metadata, and index structures rather than an application-specific ORM schema.",
+        "Models separate user portfolio content from security-critical session state and immutable audit events.",
       tables: [
         {
-          name: "Target User Tables (CRUD & CSV I/O)",
-          columns: "Dynamic relational tables inspected via PostgreSQL catalog metadata",
-          constraints: "Primary/foreign keys, parameterized queries, transactional writes",
+          name: "accounts_portfolio / accounts_project",
+          columns:
+            "user OneToOne, full_name, headline, bio, skills, resume FileField, profile_image / image ImageField, tech_stack",
+          constraints: "OneToOne user->portfolio; cascade delete; IsOwner permission checks",
         },
         {
-          name: "Indexes & Query Plans",
-          columns: "B-Tree / composite indexes inspected via EXPLAIN ANALYZE",
-          constraints: "Evaluated for scan type, cost bounds, and actual row counts",
+          name: "accounts_usersession",
+          columns:
+            "id UUID PK, user FK, session_key_hash (unique, indexed), device_type, browser, operating_system, ip_address, expires_at, revoked_at",
+          constraints:
+            "Composite index on (user, revoked_at, expires_at); raw session key never persisted",
+        },
+        {
+          name: "accounts_securityevent",
+          columns:
+            "id UUID PK, user FK (nullable), event_type (8 choices), session FK, ip_address, user_agent, detail, created_at",
+          constraints: "Indexed on event_type and created_at; ordered newest-first",
         },
       ],
     },
     challenges: [
-      "Transaction Isolation & Partial Failures: Multi-step administrative mutations and bulk CSV imports risk leaving partial state if errors occur mid-stream; mitigated via strict transaction boundaries and rollback handling.",
-      "Measuring Real Query Cost: EXPLAIN estimates alone can diverge from runtime behavior on skewed data; pairing EXPLAIN ANALYZE with index management surfaces actual execution paths.",
-      "Reproducible Testing: Database CLI behavior depends on real PostgreSQL semantics (locks, constraints, plan output), addressed by testing against Dockerized PostgreSQL with pytest.",
+      "Revoking Stateless JWTs Immediately: Pure JWTs remain valid until expiry. Solved by binding each token's sid claim to a database-backed UserSession row checked on every API request and refresh call.",
+      "Preventing DB Write Amplification: Updating last_seen_at on every authenticated request hurts write throughput. Mitigated via a configurable 60-second activity throttle in SessionJWTAuthentication.",
+      "Concurrent Token Refresh Races: Multiple simultaneous expired-token requests from a React SPA can trigger redundant refresh calls. Handled in axiosInstance.js via a shared refreshPromise singleton.",
     ],
     testingQa: [
-      "Automated test suite written in pytest exercising CRUD operations, transaction rollbacks, index lifecycle, and CSV/backup workflows against Dockerized PostgreSQL.",
-      "Specific test counts and coverage percentages are not reported here to avoid inventing unverified metrics.",
+      "55 automated unit and integration tests authored in backend/accounts/tests.py covering authentication, session tracking, device parsing, revocation, and IsOwner permissions.",
+      "Note: Local execution in the repository venv requires installing Pillow to satisfy Django's ImageField system check.",
     ],
     terminalDemo: {
-      title: "Core Capability Matrix (Verified Scope)",
-      command: "# Core PostgreSQL CLI Manager operational workflows",
+      title: "Session Security & DRF API Surface",
+      command: "# Verified endpoints & security audit event types in backend/accounts/",
       output: [
-        "1. Connection Pool  -> Acquire/release pooled Psycopg connections",
-        "2. Transactions     -> BEGIN / COMMIT / ROLLBACK atomic execution",
-        "3. Query Tuning     -> Index DDL + EXPLAIN / EXPLAIN ANALYZE plans",
-        "4. Data Movement    -> CSV import/export + backup & restore",
-        "5. Verification     -> Automated pytest suite against Docker PostgreSQL",
+        "AUTH & SESSIONS (SessionJWTAuthentication + SHA-256 sid)",
+        "  POST /api/register/                 POST /api/login/",
+        "  POST /api/token/refresh/            POST /api/logout/",
+        "  GET  /api/sessions/                 POST /api/sessions/<uuid>/revoke/",
+        "  POST /api/sessions/revoke-others/   GET  /api/security-events/",
+        "",
+        "PORTFOLIO & PROJECTS (IsOwner RBAC + Search/Filter/Pagination)",
+        "  CRUD /api/portfolio/                CRUD /api/projects/",
+        "",
+        "AUDIT EVENTS (8): LOGIN_SUCCESS | LOGIN_FAILED | LOGOUT | SESSION_REVOKED",
+        "                  SESSION_REVOKE_OTHERS | NEW_DEVICE_OBSERVED | TOKEN_REFRESH | REFRESH_REJECTED",
       ],
     },
   },
@@ -462,7 +482,9 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/siddharthghode/kublet",
     liveUrl: null,
-    screenshot: null,
+    screenshot: kubepulseImg,
+    screenshotAlt:
+      "Kubepulse Kubernetes deployment suite, security hardening, and telemetry dashboard banner",
     overview:
       "Kubepulse pairs a stateless React 18 cluster telemetry dashboard served by a hardened Nginx container with a comprehensive Kubernetes infrastructure suite: 48 raw manifests across 14 architectural categories, a modular Helm chart, Kustomize multi-environment overlays, and Bash cluster lifecycle scripts.",
     problemStatement:
@@ -564,117 +586,6 @@ export const PROJECTS = [
       ],
     },
   },
-  {
-    slug: "ai-software-engineering-agent",
-    number: "05",
-    category: "AI Engineering",
-    title: "AI Software Engineering Agent",
-    shortTitle: "AI Engineering Agent",
-    tagline:
-      "Automated coding workflow agent powered by Python, Groq API, Llama 3.3 70B, and Git for repository analysis, planning, and multi-step edits.",
-    summary:
-      "Python engineering automation agent leveraging Groq API and Llama 3.3 70B to analyze codebases, interpret technical requirements, formulate implementation plans, apply multi-step edits, and integrate with Git workflows.",
-    techStack: ["Python", "Groq API", "Llama 3.3 70B", "Git"],
-    highlights: [
-      "Codebase structure & dependency analysis",
-      "Natural-language requirement interpretation",
-      "Ordered implementation planning before edits",
-      "Multi-step code changes & Git integration",
-    ],
-    githubUrl: "https://github.com/siddharthghode",
-    githubNote: "Source repository is not publicly hosted in the local workspace.",
-    liveUrl: null,
-    screenshot: null,
-    overview:
-      "A Python-based software engineering agent designed around Groq's high-throughput inference API and Llama 3.3 70B to automate structured repository workflows—from scanning an existing codebase and interpreting requirements to generating an execution plan and applying multi-step code modifications tracked via Git.",
-    problemStatement:
-      "Single-shot LLM code generation often breaks existing repository conventions because the model lacks structural context, skips planning, and outputs disconnected snippets instead of coherent multi-file changes integrated with version control.",
-    goals: [
-      "Analyze repository files and structure before proposing modifications.",
-      "Translate natural-language engineering requirements into concrete technical steps.",
-      "Separate implementation planning from code execution to reduce brittle edits.",
-      "Execute multi-step file modifications while preserving Git status and diff visibility.",
-    ],
-    architecture: {
-      summary:
-        "Sequential agent loop orchestrating repository context collection, Groq/Llama 3.3 70B reasoning, structured planning, multi-step file modification, and Git state verification.",
-      nodes: [
-        {
-          layer: "Input & Context",
-          name: "Codebase Analyzer",
-          detail: "Repository traversal, file inspection, and context packaging",
-        },
-        {
-          layer: "Reasoning",
-          name: "Groq API (Llama 3.3 70B)",
-          detail: "Requirement interpretation & structured implementation planning",
-        },
-        {
-          layer: "Execution",
-          name: "Multi-Step Modifier",
-          detail: "Iterative file updates guided by the approved plan",
-        },
-        {
-          layer: "Version Control",
-          name: "Git Integration",
-          detail: "Repository state checks, diff inspection, and safe rollback",
-        },
-      ],
-      flows: [
-        "Analyze: Scans repository layout and target files to assemble bounded context for Llama 3.3 70B.",
-        "Plan: Interprets user requirements into an ordered multi-step implementation plan.",
-        "Execute & Verify: Applies code modifications step-by-step and inspects Git diffs to keep changes reviewable and reversible.",
-      ],
-    },
-    keyFeatures: [
-      "Codebase analysis for inspecting repository layout and relevant source modules prior to editing.",
-      "Requirement interpretation translating feature/bug descriptions into actionable engineering tasks.",
-      "Explicit implementation planning stage using Llama 3.3 70B via the Groq API.",
-      "Multi-step code modifications applying coordinated edits across dependent files.",
-      "Git repository integration enabling diff inspection, clean change tracking, and safe version control workflows.",
-    ],
-    implementation: [
-      "Context & Planning Separation: Rather than generating patches blindly, the agent first gathers relevant repository context and prompts Llama 3.3 70B via the Groq API to produce a step-by-step plan.",
-      "Multi-Step Execution Loop: Iterates through planned file edits sequentially so downstream steps remain grounded in the updated repository state.",
-      "Git-First Guardrails: Integrates directly with Git commands to check working tree cleanliness and surface diffs after multi-step modifications.",
-    ],
-    databaseDesign: {
-      engine: "Git Repository & In-Memory Context State",
-      notes:
-        "Relies on the target Git repository as the source of truth for file revisions, working-tree diffs, and rollback rather than an external database.",
-      tables: [
-        {
-          name: "Codebase Context & Plan State",
-          columns: "Target file paths, parsed requirements, ordered step list",
-          constraints: "Bounded context assembly for Llama 3.3 70B inference",
-        },
-        {
-          name: "Git Working Tree & Diffs",
-          columns: "Tracked files, staged/unstaged diffs, branch state",
-          constraints: "Provides auditability and safe revert points for every edit",
-        },
-      ],
-    },
-    challenges: [
-      "Context Window Discipline: Passing entire repositories degrades reasoning and hits token limits; solved by targeted codebase analysis before planning.",
-      "Coordinated Multi-File Edits: Dependent modules break if interfaces change in isolation; mitigated by generating an explicit cross-file plan before editing.",
-      "Change Safety: Automated edits must remain inspectable; Git integration ensures every step produces reviewable diffs.",
-    ],
-    testingQa: [
-      "Validated through structured multi-step modification workflows and Git diff inspection.",
-      "Specific benchmark scores or automated test counts are omitted as they are not verified in the local workspace.",
-    ],
-    terminalDemo: {
-      title: "Agent Execution Pipeline",
-      command: "# Multi-step engineering workflow via Groq API + Llama 3.3 70B",
-      output: [
-        "[1/4] Codebase Analysis   -> Index repository files & module dependencies",
-        "[2/4] Requirement Parse   -> Convert specification into target constraints",
-        "[3/4] Implementation Plan -> Order multi-file edits before applying",
-        "[4/4] Git Integration     -> Apply edits & verify clean git diff",
-      ],
-    },
-  },
 ];
 
 export const ENGINEERING_PILLARS = [
@@ -697,9 +608,9 @@ export const ENGINEERING_PILLARS = [
     summary:
       "RESTful resource modeling with consistent status semantics, layered authentication, and defense-in-depth authorization.",
     details: [
-      "Structured 40+ DRF endpoints across ViewSets and APIViews with explicit serializers, pagination, and clean error envelopes.",
-      "Layered auth pipelines combining Argon2 password hashing, SimpleJWT token rotation, Google OAuth 2.0, and single-use HMAC-SHA256 OTPs.",
-      "Prevent account enumeration and brute-force abuse with cooldown timers, attempt lockouts, and constant-time token checks.",
+      "Structured 40+ DRF endpoints in Library Platform and 13 DRF endpoints in PortfolioHub with explicit serializers, pagination, and IsOwner/RBAC permissions.",
+      "Layered auth pipelines combining Argon2 hashing, SimpleJWT rotation, Google OAuth 2.0, HMAC-SHA256 OTPs, and SHA-256 hashed server-side sessions.",
+      "Prevent account enumeration, token replay, and brute-force abuse with cooldown timers, instant session revocation, and 8-event security audit logs.",
     ],
   },
   {
@@ -819,6 +730,29 @@ export const ENGINEERING_DIAGRAMS = [
       {
         label: "4. Zero-Downtime",
         detail: "Readiness probe /health + maxUnavailable: 0 + PodDisruptionBudget",
+      },
+    ],
+  },
+  {
+    id: "session-jwt-revocation",
+    title: "Stateful JWT Session & Instant Revocation",
+    source: "PortfolioHub · authentication.py & session_utils.py",
+    steps: [
+      {
+        label: "1. Key & Hash",
+        detail: "Generate 32-byte key -> store SHA-256 hash in UserSession -> embed sid in JWT",
+      },
+      {
+        label: "2. Auth Check",
+        detail: "SessionJWTAuthentication verifies JWT signature + UserSession.is_active",
+      },
+      {
+        label: "3. Audit Trail",
+        detail: "Record SecurityEvent (8 types) with client IP, browser, OS & device type",
+      },
+      {
+        label: "4. Instant Revoke",
+        detail: "Revoke single or other sessions atomically -> immediate HTTP 401 on reuse",
       },
     ],
   },

@@ -507,6 +507,26 @@
   flex: 1;
 }
 
+.project-card-banner {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  aspect-ratio: 1300 / 985;
+}
+
+.project-card-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.project-card-eng:hover .project-card-banner img {
+  transform: scale(1.02);
+}
+
 .project-card-top {
   display: flex;
   align-items: center;

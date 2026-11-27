@@ -26,7 +26,7 @@ describe("Siddharth Ghode Portfolio", () => {
     ).toHaveAttribute("download", "Siddharth_Ghode_Resume.pdf");
   });
 
-  test("renders all 5 engineering projects and supports category filtering", () => {
+  test("renders all 4 engineering projects and supports category filtering", () => {
     render(<App />);
     expect(
       screen.getByRole("heading", {
@@ -39,13 +39,25 @@ describe("Siddharth Ghode Portfolio", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /PostgreSQL CLI Manager/i })
+      screen.getByRole("heading", {
+        name: /PortfolioHub — Full-Stack Portfolio Management Platform/i,
+      })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /Kubepulse/i })
     ).toBeInTheDocument();
+
     expect(
-      screen.getByRole("heading", { name: /AI Software Engineering Agent/i })
+      screen.getByAltText(/Library Management System and Book Recommendation Platform/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/PortPilot Linux CLI inspection/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/PortfolioHub active device sessions/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/Kubepulse Kubernetes deployment suite/i)
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Systems & CLI" }));
@@ -55,7 +67,7 @@ describe("Siddharth Ghode Portfolio", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: /AI Software Engineering Agent/i })
+      screen.queryByRole("heading", { name: /Kubepulse/i })
     ).not.toBeInTheDocument();
   });
 
