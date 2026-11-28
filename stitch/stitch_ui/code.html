@@ -1,0 +1,923 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>Siddharth Ghode — Software Engineer | Backend &amp; Systems</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-canvas": "#FFFFFF",
+            "surface-card": "#FFFFFF",
+            "surface-subtle": "#F8F8FC",
+            "surface-container": "#F0EDF9",
+            "text-primary": "#171717",
+            "text-muted": "#737373",
+            "primary": "#5b3bbe",
+            "primary-container": "#7456d8",
+            "accent-hover": "#6243C7",
+            "accent-tint": "#F1EDFC",
+            "on-primary": "#ffffff",
+            "border-subtle": "#EAEAEA",
+            "border-strong": "#D4D4D8",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #FFFFFF;
+        color: #171717;
+        font-family: 'Inter', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #F8F8FC;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #EAEAEA;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #D4D4D8;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-canvas text-text-primary antialiased selection:bg-accent-tint selection:text-primary min-h-screen flex flex-col">
+<!-- NAVIGATION -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-border-subtle">
+<div class="h-16 max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+<!-- Brand Box -->
+<a class="flex items-center gap-2.5 group text-inherit no-underline" href="#home">
+<div class="w-7 h-7 rounded-[4px] bg-surface-subtle border border-border-subtle flex items-center justify-center font-mono text-[11px] font-semibold text-text-primary transition-colors group-hover:border-primary">
+          SG
+        </div>
+<div class="flex items-center gap-1.5">
+<span class="font-semibold text-[15px] tracking-tight text-text-primary">Siddharth Ghode</span>
+<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-accent-tint text-primary font-medium tracking-wide">SWE</span>
+</div>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-1 text-[13px] font-medium text-text-muted">
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors text-text-primary" href="#home">Home</a>
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors" href="#projects">Projects</a>
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors" href="#engineering">Engineering</a>
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors" href="#skills">Skills</a>
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors" href="#about">About</a>
+<a class="px-3 py-1.5 rounded-md hover:text-text-primary hover:bg-surface-subtle transition-colors" href="#contact">Contact</a>
+</nav>
+<!-- Right Actions -->
+<div class="flex items-center gap-2">
+<a aria-label="GitHub Profile" class="p-2 rounded-md text-text-muted hover:text-text-primary hover:bg-surface-subtle transition-colors flex items-center justify-center border border-transparent hover:border-border-subtle" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+</a>
+<a class="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-primary-container text-on-primary text-[12px] font-medium transition-colors hover:bg-accent-hover shadow-sm" download="Siddharth_Ghode_Resume.pdf" href="Siddharth_Ghode_Resume.pdf">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Resume</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN BODY -->
+<main class="w-full pt-16 flex-grow">
+<!-- HERO SECTION -->
+<section class="relative w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20" id="home">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Left Column: Bio & Core Pitch -->
+<div class="lg:col-span-7 flex flex-col items-start">
+<!-- Status & Location Row -->
+<div class="mb-6 flex items-center gap-4"><div class="relative"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdBOk4IXZ3lkPbKltH7xOPq8071vSNeoZ1GVt4xzfUOU-o8jMKiN35srIV4wnsdEOgt3vLeWLSjJ67tw9YKNaE1vHkv9W2IuoQcdyE60Y5zagr9JLXcpz4-2WsPlZx3FiuzTkwELLsJVq0aEf95FlK46VL7b2pgIbbMNfhV_aInT79weL4sY_IeIi16mOnfl7pVqGAhRJTPQ1ujrJYWa37P9cewM7CyQt8gxbCpt4HGuGNEopGnBbaGQ" alt="Siddharth Ghode" class="w-20 h-20 rounded-full object-cover border-2 border-primary/20 shadow-sm ring-4 ring-accent-tint"><span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-white"></span></div></div><div class="flex flex-wrap items-center gap-2.5 mb-6">
+
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-subtle border border-border-subtle text-[11px] font-mono text-text-muted">
+<span class="material-symbols-outlined text-[14px] text-text-muted">location_on</span>
+<span>Pune, India</span>
+</div>
+</div>
+<!-- Name & Primary Title -->
+<h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-text-primary leading-tight mb-2">
+            Siddharth Ghode
+          </h1>
+<p class="font-mono text-xs sm:text-[13px] text-primary font-medium tracking-wide uppercase mb-4">
+            Software Engineer — Backend &amp; Systems
+          </p>
+<!-- Core Headline Statement -->
+<p class="text-base sm:text-lg text-text-muted leading-relaxed mb-6 font-normal">
+            Engineering practical systems from database locks to Linux sockets. Designing resilient backend services, predictable concurrency, and developer tooling.
+          </p>
+<!-- Specialization Chips -->
+<div class="flex flex-wrap gap-1.5 mb-8">
+<span class="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium">Backend Engineering</span>
+<span class="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium">Python &amp; Django</span>
+<span class="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium">Linux &amp; Systems Programming</span>
+<span class="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium">Database Engineering</span>
+<span class="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium">DevOps &amp; Infrastructure</span>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-primary-container text-on-primary text-[13px] font-medium transition-colors hover:bg-accent-hover shadow-sm" href="#projects">
+<span>View Projects</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-surface-card border border-border-subtle text-text-primary text-[13px] font-medium transition-colors hover:bg-surface-subtle hover:border-border-strong shadow-sm" download="Siddharth_Ghode_Resume.pdf" href="Siddharth_Ghode_Resume.pdf">
+<span class="material-symbols-outlined text-[15px] text-text-muted">description</span>
+<span>Download Resume</span>
+</a>
+<div class="flex items-center gap-1.5 ml-1">
+<a aria-label="GitHub Profile" class="w-9 h-9 rounded-md bg-surface-card border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary hover:border-border-strong hover:bg-surface-subtle transition-all" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+</a>
+<a aria-label="LinkedIn Profile" class="w-9 h-9 rounded-md bg-surface-card border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary hover:border-border-strong hover:bg-surface-subtle transition-all" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive engineering.index Card -->
+<div class="lg:col-span-5 w-full">
+<div class="bg-surface-card rounded-lg border border-border-subtle p-5 shadow-sm">
+<!-- Header bar -->
+<div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-border-subtle">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-border-subtle"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-border-subtle"></span>
+<span class="font-mono text-xs font-semibold text-text-primary">engineering.index</span>
+</div>
+<span class="font-mono text-[10px] text-text-muted px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle">4 case studies</span>
+</div>
+<!-- Case Studies List -->
+<div class="space-y-2.5">
+<a class="block p-3 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group" href="#projects">
+<div class="flex items-center justify-between text-xs font-mono mb-1">
+<span class="font-semibold text-text-primary group-hover:text-primary">01 / Library Platform Core</span>
+<span class="text-[10px] text-primary bg-accent-tint px-1.5 py-0.5 rounded">Core API</span>
+</div>
+<p class="text-[11px] text-text-muted font-sans leading-relaxed">
+                  Distributed book lending, Redis mutex locking, and PostgreSQL transactional row-level isolation.
+                </p>
+</a>
+<a class="block p-3 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group" href="#projects">
+<div class="flex items-center justify-between text-xs font-mono mb-1">
+<span class="font-semibold text-text-primary group-hover:text-primary">02 / PortPilot</span>
+<span class="text-[10px] text-text-muted bg-surface-card px-1.5 py-0.5 rounded border border-border-subtle">Daemon</span>
+</div>
+<p class="text-[11px] text-text-muted font-sans leading-relaxed">
+                  Linux socket crawler &amp; Docker container daemon for automated port conflict resolution.
+                </p>
+</a>
+<a class="block p-3 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group" href="#projects">
+<div class="flex items-center justify-between text-xs font-mono mb-1">
+<span class="font-semibold text-text-primary group-hover:text-primary">03 / PortfolioHub API</span>
+<span class="text-[10px] text-text-muted bg-surface-card px-1.5 py-0.5 rounded border border-border-subtle">Service</span>
+</div>
+<p class="text-[11px] text-text-muted font-sans leading-relaxed">
+                  High-throughput multi-tenant profile microservice with JWT auth and cached analytics sync.
+                </p>
+</a>
+<a class="block p-3 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group" href="#projects">
+<div class="flex items-center justify-between text-xs font-mono mb-1">
+<span class="font-semibold text-text-primary group-hover:text-primary">04 / KubePulse</span>
+<span class="text-[10px] text-text-muted bg-surface-card px-1.5 py-0.5 rounded border border-border-subtle">Telemetry</span>
+</div>
+<p class="text-[11px] text-text-muted font-sans leading-relaxed">
+                  Lightweight Kubernetes cluster node health &amp; resource streamer over low-overhead WebSockets.
+                </p>
+</a>
+</div>
+<!-- Terminal status footer -->
+<div class="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between font-mono text-[11px] text-text-muted">
+<span class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-[#10b981]"></span>
+<span>all pipelines passing</span>
+</span>
+<span class="text-text-primary font-medium">3+ Yrs Exp</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 01: PROJECTS & CASE STUDIES -->
+<section class="w-full border-t border-border-subtle py-16 bg-surface-subtle" id="projects">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<div class="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+<span>01</span>
+<span class="text-border-strong">/</span>
+<span>SELECTED ENGINEERING WORK</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+              Projects &amp; Case Studies
+            </h2>
+<p class="text-sm text-text-muted mt-1.5 max-w-xl">
+              Deep-dive systems and applications with documented architecture, schema design, and runtime telemetry.
+            </p>
+</div>
+<!-- Category Filters -->
+<div class="flex flex-wrap gap-1.5 font-mono text-xs">
+<button class="px-3 py-1 rounded bg-surface-card border border-border-subtle text-primary font-semibold shadow-xs">All</button>
+<button class="px-3 py-1 rounded bg-white/70 border border-border-subtle text-text-muted hover:text-text-primary">Backend &amp; Full-Stack</button>
+<button class="px-3 py-1 rounded bg-white/70 border border-border-subtle text-text-muted hover:text-text-primary">Systems &amp; CLI</button>
+<button class="px-3 py-1 rounded bg-white/70 border border-border-subtle text-text-muted hover:text-text-primary">Infrastructure</button>
+</div>
+</div>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- FEATURED PROJECT: Spans 2 Cols -->
+<article class="md:col-span-2 bg-surface-card rounded-lg border border-border-subtle p-6 lg:p-8 shadow-xs hover:border-border-strong transition-all">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-7 flex flex-col items-start">
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-accent-tint text-primary font-mono text-[10px] font-semibold uppercase tracking-wider">Featured Architecture</span>
+<span class="font-mono text-xs text-text-muted">• Distributed Concurrency</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold text-text-primary mb-2">
+                  Library Platform Core Services
+                </h3>
+<p class="font-mono text-xs text-primary mb-4 font-medium">Distributed Book Lending, Concurrency &amp; Locking Engine</p>
+<div class="p-3.5 rounded bg-surface-subtle border border-border-subtle w-full mb-4">
+<span class="font-mono text-[11px] font-semibold text-text-primary block mb-1">CHALLENGE &amp; EXECUTION:</span>
+<p class="text-xs text-text-muted leading-relaxed">
+                    Designed an ultra-reliable multi-instance book loan checkout engine. Prevented double-allocation race conditions under simultaneous client contention using Redis-based distributed mutex locks and PostgreSQL row-level isolation (`SELECT FOR UPDATE`). Deployed background celery workers for overdue penalty recalculation.
+                  </p>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Python</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Django</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">PostgreSQL</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Redis</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Docker</span>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono">
+<a class="inline-flex items-center gap-1.5 text-text-primary hover:text-primary font-medium" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>GitHub Repo</span>
+</a>
+<span class="text-border-strong">/</span>
+<a class="inline-flex items-center gap-1.5 text-primary hover:text-accent-hover font-medium" href="#">
+<span class="material-symbols-outlined text-[15px]">open_in_new</span>
+<span>Live Demo</span>
+</a>
+</div>
+</div>
+<!-- Terminal Preview / Benchmark snippet -->
+<div class="lg:col-span-5 bg-surface-subtle rounded border border-border-subtle p-4 font-mono text-xs">
+<div class="flex items-center justify-between pb-2 mb-3 border-b border-border-subtle text-[11px] text-text-muted">
+<span>test_concurrency_lock.py</span>
+<span class="text-[#10b981] font-semibold">PASS (100 threads)</span>
+</div>
+<div class="space-y-1.5 text-[11px] text-text-primary">
+<div class="text-text-muted">$ pytest tests/benchmarks/ --benchmark</div>
+<div class="text-text-muted mt-1"># Acquiring distributed redis mutex</div>
+<div>mutex = RedisLock(key=<span class="text-primary">'loan:book_4021'</span>, ttl=5s)</div>
+<div><span class="text-primary font-semibold">with</span> mutex.acquire(blocking=<span class="text-primary font-semibold">True</span>):</div>
+<div class="pl-3">stock = Book.objects.select_for_update()</div>
+<div class="pl-3">assert stock.available &gt; 0</div>
+<div class="pl-3">stock.decrement_atomic()</div>
+<div class="mt-3 p-2.5 rounded bg-white border border-border-subtle">
+<div class="text-[10px] text-text-muted uppercase">Benchmark &amp; Security</div>
+<div class="flex justify-between items-center mt-1 text-[11px]">
+<span>Throughput: <strong class="text-text-primary">1,120 tx/sec</strong></span>
+<span class="text-[#10b981] font-semibold">Bandit: 0 alerts</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- PROJECT 02: PortPilot -->
+<article class="bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle text-text-muted font-mono text-[10px] uppercase">CLI &amp; Daemon</span>
+<span class="font-mono text-xs text-text-muted">v0.4.1</span>
+</div>
+<h3 class="text-lg font-bold text-text-primary mb-1">
+                PortPilot
+              </h3>
+<p class="font-mono text-xs text-primary mb-3 font-medium">CLI Container &amp; Port Management Daemon</p>
+<p class="text-xs text-text-muted leading-relaxed mb-4">
+                Systems daemon and CLI tool written for Linux developers. Inspects raw kernel socket bindings, detects dangling Docker containers holding ports, and performs automatic PID teardown or port-remapping negotiation.
+              </p>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Python</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Linux Sockets</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Docker Engine API</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Click CLI</span>
+</div>
+</div>
+<div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-mono">
+<a class="inline-flex items-center gap-1.5 text-text-primary hover:text-primary font-medium" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>GitHub Repo</span>
+</a>
+<span class="text-text-muted text-[11px]">POSIX Compliant</span>
+</div>
+</article>
+<!-- PROJECT 03: PortfolioHub API -->
+<article class="bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle text-text-muted font-mono text-[10px] uppercase">Service API</span>
+<span class="font-mono text-xs text-text-muted">REST &amp; JWT</span>
+</div>
+<h3 class="text-lg font-bold text-text-primary mb-1">
+                PortfolioHub API
+              </h3>
+<p class="font-mono text-xs text-primary mb-3 font-medium">High-Throughput Portfolio &amp; Analytics Microservice</p>
+<p class="text-xs text-text-muted leading-relaxed mb-4">
+                Multi-tenant developer profile and analytics microservice with stateless JWT authentication, cached GitHub activity ingestion, and strict IP rate-limiting with Redis token bucket algorithms.
+              </p>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Spring Boot</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Django REST</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Redis</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">PostgreSQL</span>
+</div>
+</div>
+<div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-mono">
+<a class="inline-flex items-center gap-1.5 text-text-primary hover:text-primary font-medium" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>GitHub Repo</span>
+</a>
+<span class="text-text-muted text-[11px]">OpenAPI v3.1</span>
+</div>
+</article>
+<!-- PROJECT 04: KubePulse -->
+<article class="md:col-span-2 bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs hover:border-border-strong transition-all">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+<div class="md:col-span-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle text-text-muted font-mono text-[10px] uppercase">Telemetry Agent</span>
+<span class="font-mono text-xs text-text-muted">• Observability</span>
+</div>
+<h3 class="text-lg font-bold text-text-primary mb-1">
+                  KubePulse
+                </h3>
+<p class="font-mono text-xs text-primary mb-3 font-medium">Lightweight Kubernetes Cluster Node Health Streamer</p>
+<p class="text-xs text-text-muted leading-relaxed mb-4">
+                  Low-footprint cluster telemetry collector deployed as a DaemonSet. Extracts cgroup CPU throttle events, memory saturation thresholds, and unhandled crash loops, broadcasting formatted metrics to connected frontends via bidirectional WebSockets.
+                </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Python</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Docker</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">Prometheus</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary">WebSockets</span>
+</div>
+</div>
+<div class="md:col-span-4 flex md:justify-end">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary hover:border-primary hover:text-primary transition-colors" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>View Repository</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- SECTION 02: ARCHITECTURE & ENGINEERING STANDARDS -->
+<section class="w-full border-t border-border-subtle py-16 bg-surface-canvas" id="engineering">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="max-w-2xl mb-12">
+<div class="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+<span>02</span>
+<span class="text-border-strong">/</span>
+<span>ARCHITECTURE &amp; STANDARDS</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+            Engineering Approach &amp; Mental Models
+          </h2>
+<p class="text-sm text-text-muted mt-1.5 leading-relaxed">
+            The technical principles and execution patterns applied across system design, database integrity, and operational resilience.
+          </p>
+</div>
+<!-- 6 Pillars Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">01</span>
+<span class="material-symbols-outlined text-primary text-[20px]">lock</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Concurrency &amp; Isolation</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Strict ACID boundaries, distributed mutex locks, and pessimistic row locking to neutralize race conditions under heavy traffic.
+            </p>
+</div>
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">02</span>
+<span class="material-symbols-outlined text-primary text-[20px]">api</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Scalable API Contracts</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Deterministic schema definitions, contract-first design, idempotent handlers, and comprehensive OpenAPI v3 specifications.
+            </p>
+</div>
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">03</span>
+<span class="material-symbols-outlined text-primary text-[20px]">query_stats</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Observable Runtime Telemetry</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Structured JSON logging, percentile latency tracking (p95/p99), and proactive health readiness probes.
+            </p>
+</div>
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">04</span>
+<span class="material-symbols-outlined text-primary text-[20px]">schema</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Minimal Abstractions</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Transparent data flows prioritized over excessive meta-programming magic. Simple, readable, and debuggable call stacks.
+            </p>
+</div>
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">05</span>
+<span class="material-symbols-outlined text-primary text-[20px]">deployed_code</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Deterministic Deployments</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Containerized reproducible artifacts, multi-stage Docker builds, and zero-downtime database migration routines.
+            </p>
+</div>
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all">
+<div class="flex items-center justify-between mb-3">
+<span class="font-mono text-xs text-primary font-semibold">06</span>
+<span class="material-symbols-outlined text-primary text-[20px]">security</span>
+</div>
+<h3 class="text-sm font-semibold text-text-primary mb-1.5">Defensive Validation</h3>
+<p class="text-xs text-text-muted leading-relaxed">
+              Strict boundary sanitization, fail-fast schema serialization, and rigorous static security auditing via tools like Bandit.
+            </p>
+</div>
+</div>
+<!-- Implementation Execution Flows -->
+<div class="bg-surface-subtle rounded-lg border border-border-subtle p-6">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-mono text-xs font-semibold text-text-primary uppercase tracking-wider">
+              Implementation Execution Flows
+            </h4>
+<span class="font-mono text-[11px] text-text-muted">Production Architecture Sequences</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Flow 1 -->
+<div class="p-4 rounded bg-surface-card border border-border-subtle">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-text-primary">Loan Checkout &amp; Lock Acquisition</span>
+<span class="font-mono text-[10px] text-primary bg-accent-tint px-1.5 py-0.5 rounded">src/services/lending.py</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-1.5 font-mono text-[11px] text-text-muted">
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-text-primary text-center w-full sm:w-auto">Request Ingestion</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-primary text-center w-full sm:w-auto">Redis Mutex Lock</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-text-primary text-center w-full sm:w-auto">Postgres TX &amp; Stock</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-[#10b981] text-center w-full sm:w-auto">Release &amp; Event</span>
+</div>
+</div>
+<!-- Flow 2 -->
+<div class="p-4 rounded bg-surface-card border border-border-subtle">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-text-primary">Port Conflict Resolution Daemon</span>
+<span class="font-mono text-[10px] text-primary bg-accent-tint px-1.5 py-0.5 rounded">src/daemon/allocator.py</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-1.5 font-mono text-[11px] text-text-muted">
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-text-primary text-center w-full sm:w-auto">Socket Scan</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-[#ba1a1a] text-center w-full sm:w-auto">Conflict Detected</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-text-primary text-center w-full sm:w-auto">Kill/Remap Strategy</span>
+<span class="material-symbols-outlined text-[14px] text-border-strong rotate-90 sm:rotate-0">arrow_forward</span>
+<span class="p-2 rounded bg-surface-subtle border border-border-subtle text-[#10b981] text-center w-full sm:w-auto">Update IPTables</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: TECHNICAL SKILLS -->
+<section class="w-full border-t border-border-subtle py-16 bg-surface-subtle" id="skills">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="max-w-2xl mb-12">
+<div class="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+<span>03</span>
+<span class="text-border-strong">/</span>
+<span>CORE STACK</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+            Technical Skills &amp; Toolchains
+          </h2>
+<p class="text-sm text-text-muted mt-1.5 leading-relaxed">
+            Categorized technical stack proven across personal projects, microservice implementations, and systems tooling.
+          </p>
+</div>
+<!-- 6 Categorized Skill Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"><!-- Programming Languages -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">code</span>
+<h3 class="text-sm font-semibold text-text-primary">Programming Languages</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Python</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Java</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">JavaScript (ES6+)</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">C</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">C++</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">SQL</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Bash</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">x86 Assembly</span>
+</div>
+</div>
+</div>
+
+<!-- Backend Engineering -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">dns</span>
+<h3 class="text-sm font-semibold text-text-primary">Backend Engineering</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Django</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Django REST Framework</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Spring Boot</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Spring Data JPA</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">REST API Design</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">CRUD Operations</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">JWT Auth</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">OAuth 2.0</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">RBAC</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Argon2 / bcrypt</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Media &amp; File Uploads</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">API Pagination &amp; Filtering</span>
+</div>
+</div>
+</div>
+
+<!-- Frontend Development -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">web</span>
+<h3 class="text-sm font-semibold text-text-primary">Frontend Development</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">React</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">React 19</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Vite</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Tailwind CSS</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Bootstrap</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">React Router</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Axios</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Zustand</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">TanStack Query</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Recharts</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">HTML5</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">CSS3</span>
+</div>
+</div>
+</div>
+
+<!-- Databases, Storage & Caching -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">database</span>
+<h3 class="text-sm font-semibold text-text-primary">Databases, Storage &amp; Caching</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">PostgreSQL</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">MySQL</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">SQLite</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">MongoDB</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Redis</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Supabase</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Relational Design</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Normalization</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Query Optimization</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Transactions &amp; Concurrency</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Row-level Locking</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Distributed Locking</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Cache-Aside</span>
+</div>
+</div>
+</div>
+
+<!-- DevOps & Deployment -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">cloud</span>
+<h3 class="text-sm font-semibold text-text-primary">DevOps &amp; Deployment</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Docker</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Docker Compose</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Nginx</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Gunicorn</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">GitHub Actions</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">CI/CD Pipelines</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Render</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Supabase</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Linux Server Admin</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Multi-stage Builds</span>
+</div>
+</div>
+</div>
+
+<!-- Testing & API Tooling -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<h3 class="text-sm font-semibold text-text-primary">Testing &amp; API Tooling</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Pytest</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">pytest-django</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">DRF APIClient</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Postman</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">cURL</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Automated &amp; Integration Testing (170+ Test Suites)</span>
+</div>
+</div>
+</div>
+
+<!-- Systems, Environment & Linux Utilities -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h3 class="text-sm font-semibold text-text-primary">Systems &amp; Linux Utilities</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Linux (Debian/Ubuntu)</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Git &amp; GitHub</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">VS Code</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">SSH / CLI Workflows</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">CMake</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">g++</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">GnuPG</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">i3wm</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Alacritty</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">dmenu</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">py3status</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Terminal Tooling</span>
+</div>
+</div>
+</div>
+
+<!-- Machine Learning & Data Engineering -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">query_stats</span>
+<h3 class="text-sm font-semibold text-text-primary">ML &amp; Data Engineering</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Pandas</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">NumPy</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Scikit-learn</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">TF-IDF</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Cosine Similarity</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Collaborative Filtering</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Recommendation Systems</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Data Preprocessing</span>
+</div>
+</div>
+</div>
+
+<!-- Core Engineering Concepts -->
+<div class="p-5 rounded-lg border border-border-subtle bg-surface-card hover:border-border-strong transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">schema</span>
+<h3 class="text-sm font-semibold text-text-primary">Core Engineering Concepts</h3>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">OOP</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">DSA</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">REST Architecture</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Concurrency Control</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">ACID Transactions</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">Modular Architecture</span>
+<span class="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary">API Security &amp; Hardening</span>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+<!-- SECTION 04: ABOUT -->
+<section class="w-full border-t border-border-subtle py-16 bg-surface-canvas" id="about">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="max-w-2xl mb-12">
+<div class="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+<span>04</span>
+<span class="text-border-strong">/</span>
+<span>BACKGROUND</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+            About Siddharth
+          </h2>
+<p class="text-sm text-text-muted mt-1.5 leading-relaxed">
+            Engineering practical systems from database locks to Linux sockets.
+          </p>
+</div>
+<!-- 2 Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Left: 3 rich paragraphs -->
+<div class="lg:col-span-7 space-y-4 text-sm text-text-muted leading-relaxed">
+<p>
+              I am a Software Engineer based in Pune, India, specializing in backend development, distributed architecture, and systems engineering. My work focuses on building robust server-side infrastructures that remain predictable, secure, and performant even when dealing with real-world concurrent execution constraints.
+            </p>
+<p>
+              My primary core revolves around Python and Django alongside Java with Spring Boot. I have an abiding interest in relational schema design, query plan auditing, caching invalidation with Redis, and containerized microservice deployments with Docker and Linux socket mechanics. I believe that engineering elegance comes from clean data boundaries and transparent code paths rather than bloated layers of abstraction.
+            </p>
+<p>
+              When approaching new system problems, my first instincts are to audit isolation levels, measure thread or process boundaries, and automate CI/CD test gates. I value continuous learning, deterministic build pipelines, and collaborating with teams driven by technical excellence.
+            </p>
+</div>
+<!-- Right: Summary Facts Card with avatar -->
+<div class="lg:col-span-5 bg-surface-subtle rounded-lg border border-border-subtle p-6">
+<div class="flex items-center gap-4 pb-5 mb-5 border-b border-border-subtle">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdBOk4IXZ3lkPbKltH7xOPq8071vSNeoZ1GVt4xzfUOU-o8jMKiN35srIV4wnsdEOgt3vLeWLSjJ67tw9YKNaE1vHkv9W2IuoQcdyE60Y5zagr9JLXcpz4-2WsPlZx3FiuzTkwELLsJVq0aEf95FlK46VL7b2pgIbbMNfhV_aInT79weL4sY_IeIi16mOnfl7pVqGAhRJTPQ1ujrJYWa37P9cewM7CyQt8gxbCpt4HGuGNEopGnBbaGQ" alt="Siddharth Ghode" class="w-14 h-14 rounded-full object-cover border border-border-subtle shadow-xs">
+<div>
+<h3 class="font-semibold text-text-primary text-base">Siddharth Ghode</h3>
+<p class="font-mono text-xs text-primary">Software Engineer</p>
+</div>
+</div>
+<!-- 4 Fact Rows -->
+<div class="space-y-3.5 text-xs">
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase tracking-wider block mb-0.5">Location</span>
+<span class="text-text-primary font-medium">Pune, India (Open to Relocation &amp; Remote)</span>
+</div>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase tracking-wider block mb-0.5">Primary Stack</span>
+<span class="text-text-primary font-medium">Python, Django, PostgreSQL, Redis</span>
+</div>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase tracking-wider block mb-0.5">Systems &amp; Infra</span>
+<span class="text-text-primary font-medium">Linux, Docker, Microservices, CI/CD</span>
+</div>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase tracking-wider block mb-0.5">Education</span>
+<span class="text-text-primary font-medium">M.Sc. Computer Science · Savitribai Phule Pune University</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-6 rounded-lg border border-border-subtle bg-surface-card shadow-xs"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-border-subtle"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span><h3 class="text-sm font-semibold text-text-primary">GitHub Contribution Activity</h3></div><a class="font-mono text-xs text-primary hover:underline" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">@siddharthghode</a></div><div class="overflow-x-auto pb-2"><div class="inline-grid grid-flow-col grid-rows-7 gap-[3px] min-w-max"><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#C4B5FD"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#8B5CF6"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#7456D8"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#EDE9FE"></div><div class="w-2.5 h-2.5 rounded-[2px]" style="background-color:#F3F4F6"></div></div></div><div class="mt-3 pt-3 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-text-muted"><span><strong class="text-text-primary font-semibold">842</strong> contributions in the last year</span><div class="flex items-center gap-1.5"><span>Less</span><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background-color:#F3F4F6"></span><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background-color:#EDE9FE"></span><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background-color:#C4B5FD"></span><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background-color:#8B5CF6"></span><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background-color:#7456D8"></span><span>More</span></div></div></div></div>
+</section>
+<!-- SECTION 05: CONTACT -->
+<section class="w-full border-t border-border-subtle py-16 bg-surface-subtle" id="contact">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="max-w-2xl mb-12">
+<div class="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+<span>05</span>
+<span class="text-border-strong">/</span>
+<span>GET IN TOUCH</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+            Contact &amp; Collaboration
+          </h2>
+<p class="text-sm text-text-muted mt-1.5 leading-relaxed">
+            Direct channels for engineering opportunities, backend discussions, and technical collaborations.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: Direct Channels -->
+<div class="lg:col-span-5 space-y-3">
+<!-- Email with Copy Button -->
+<div class="p-4 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">mail</span>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase block">Direct Email</span>
+<a class="text-xs font-mono text-text-primary font-medium hover:text-primary transition-colors" href="mailto:siddharthghode59911@gmail.com">
+                    siddharthghode59911@gmail.com
+                  </a>
+</div>
+</div>
+<button class="px-2 py-1 rounded bg-surface-subtle border border-border-subtle font-mono text-[10px] text-text-muted hover:text-text-primary" onclick="navigator.clipboard.writeText('siddharthghode59911@gmail.com'); this.innerText='Copied!';">
+                Copy
+              </button>
+</div>
+<!-- GitHub -->
+<a class="p-4 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between shadow-xs hover:border-border-strong transition-all group" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">code</span>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase block">GitHub</span>
+<span class="text-xs font-mono text-text-primary font-medium group-hover:text-primary transition-colors">github.com/siddharthghode</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-text-primary">arrow_outward</span>
+</a>
+<!-- LinkedIn -->
+<a class="p-4 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between shadow-xs hover:border-border-strong transition-all group" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">work</span>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase block">LinkedIn</span>
+<span class="text-xs font-mono text-text-primary font-medium group-hover:text-primary transition-colors">Siddharth Ghode</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-text-primary">arrow_outward</span>
+</a>
+<!-- Resume Download -->
+<a class="p-4 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-between shadow-xs hover:border-border-strong transition-all group" download="Siddharth_Ghode_Resume.pdf" href="Siddharth_Ghode_Resume.pdf">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<span class="font-mono text-[10px] text-text-muted uppercase block">Curriculum Vitae</span>
+<span class="text-xs font-mono text-text-primary font-medium group-hover:text-primary transition-colors">Download PDF (Siddharth_Ghode_Resume.pdf)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-text-primary">download</span>
+</a>
+</div>
+<!-- Right: Contact Form -->
+<div class="lg:col-span-7 bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs">
+<form class="space-y-4" onsubmit="event.preventDefault(); document.getElementById('form-feedback').classList.remove('hidden'); this.reset();">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="font-mono text-xs text-text-primary font-medium" for="name">Your Name</label>
+<input class="w-full px-3 py-2 text-xs rounded border border-border-subtle bg-surface-canvas focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" id="name" placeholder="Alex Chen" required="" type="text">
+</div>
+<div class="space-y-1">
+<label class="font-mono text-xs text-text-primary font-medium" for="email">Email Address</label>
+<input class="w-full px-3 py-2 text-xs rounded border border-border-subtle bg-surface-canvas focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" id="email" placeholder="alex@company.com" required="" type="email">
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-mono text-xs text-text-primary font-medium" for="subject">Subject</label>
+<input class="w-full px-3 py-2 text-xs rounded border border-border-subtle bg-surface-canvas focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" id="subject" placeholder="Backend Engineering Opportunity / Systems Discussion" required="" type="text">
+</div>
+<div class="space-y-1">
+<label class="font-mono text-xs text-text-primary font-medium" for="message">Message</label>
+<textarea class="w-full px-3 py-2 text-xs rounded border border-border-subtle bg-surface-canvas focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none" id="message" placeholder="Hello Siddharth, we're building distributed systems and would like to talk..." required="" rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between pt-1">
+<button class="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-primary-container text-on-primary text-xs font-mono font-medium hover:bg-accent-hover transition-colors shadow-xs" type="submit">
+<span>Compose Email / Send</span>
+<span class="material-symbols-outlined text-[15px]">send</span>
+</button>
+<span class="font-mono text-[11px] text-text-muted">Response in &lt; 24h</span>
+</div>
+<div class="hidden p-3 rounded bg-accent-tint border border-primary/20 text-primary text-xs font-mono" id="form-feedback">
+                ✓ Message received! Siddharth will reply shortly.
+              </div>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="w-full border-t border-border-subtle bg-surface-canvas py-8">
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-xs text-text-muted">
+<span>© 2025 Siddharth Ghode · Pune, India. Engineered with precision.</span>
+</div>
+<div class="flex items-center gap-5 text-xs font-mono text-text-muted">
+<a class="hover:text-text-primary transition-colors" href="https://github.com/siddharthghode" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a class="hover:text-text-primary transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="hover:text-text-primary transition-colors" href="mailto:siddharthghode59911@gmail.com">siddharthghode59911@gmail.com</a>
+<a class="text-primary hover:underline" download="Siddharth_Ghode_Resume.pdf" href="Siddharth_Ghode_Resume.pdf">Resume</a>
+</div>
+</div>
+</footer>
+
+
+</body></html>

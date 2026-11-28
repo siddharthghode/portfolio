@@ -15,15 +15,14 @@ import ContactSection from "./components/Contact/ContactSection";
 import Resume from "./components/Resume/ResumeNew";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
 
 function App() {
   return (
     <Router>
-      <div className="app-shell">
+      <div className="bg-surface-canvas text-text-primary antialiased selection:bg-accent-tint selection:text-primary min-h-screen flex flex-col">
         <Navbar />
         <ScrollToTop />
-        <main className="app-main">
+        <main className="w-full pt-16 flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects standalone />} />

@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { AiOutlineDownload } from "react-icons/ai";
-import { FiExternalLink } from "react-icons/fi";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { PROFILE } from "../../data/portfolioData";
@@ -24,59 +22,61 @@ function ResumeNew() {
 
   return (
     <section
-      className="eng-section eng-section-compact"
       aria-labelledby="resume-heading"
+      className="w-full py-12 bg-surface-canvas"
     >
-      <div className="eng-container">
-        <div
-          className="section-header"
-          style={{
-            flexDirection: "row",
-            flexWrap: "wrap",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: "16px",
-          }}
-        >
+      <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="section-eyebrow">Curriculum Vitae</span>
-            <h1 id="resume-heading" className="section-title">
+            <div className="flex items-center gap-2 font-mono text-xs text-primary font-semibold tracking-wider mb-2">
+              <span>CV</span>
+              <span className="text-border-strong">/</span>
+              <span>CURRICULUM VITAE</span>
+            </div>
+            <h1
+              id="resume-heading"
+              className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight"
+            >
               Resume
             </h1>
-            <p className="section-subtitle">
-              Siddharth Ghode — Backend &amp; Full-Stack Software Engineer
+            <p className="text-sm text-text-muted mt-1.5">
+              {PROFILE.name} — {PROFILE.role}
             </p>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+          <div className="flex flex-wrap gap-2.5">
             <a
               href={PROFILE.resumePdf}
               download={PROFILE.resumeFileName}
-              className="btn-eng btn-eng-primary"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary-container text-on-primary text-xs font-medium hover:bg-accent-hover transition-colors shadow-xs"
             >
-              <AiOutlineDownload size={16} aria-hidden="true" />
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                download
+              </span>
               <span>Download PDF</span>
             </a>
             <a
               href={PROFILE.resumePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-eng btn-eng-secondary"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-surface-card border border-border-subtle text-text-primary text-xs font-medium hover:bg-surface-subtle hover:border-border-strong transition-colors shadow-xs"
             >
-              <FiExternalLink size={15} aria-hidden="true" />
+              <span className="material-symbols-outlined text-[15px] text-text-muted" aria-hidden="true">
+                open_in_new
+              </span>
               <span>Open in New Tab</span>
             </a>
           </div>
         </div>
 
-        <div className="resume-viewer-card">
+        <div className="p-6 rounded-lg border border-border-subtle bg-surface-subtle flex flex-col items-center gap-5">
           {!pdfError ? (
             <Document
               file={PROFILE.resumePdf}
               onLoadSuccess={({ numPages: count }) => setNumPages(count)}
               onLoadError={() => setPdfError(true)}
               loading={
-                <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+                <p className="m-0 text-xs text-text-muted">
                   Loading resume preview...
                 </p>
               }
@@ -85,7 +85,7 @@ function ResumeNew() {
                 Array.from({ length: numPages }, (_, i) => (
                   <div
                     key={i + 1}
-                    className="resume-pdf-page"
+                    className="resume-pdf-page border border-border-subtle rounded overflow-hidden bg-white shadow-sm max-w-full"
                     style={{ marginBottom: i + 1 < numPages ? "16px" : 0 }}
                   >
                     <Page pageNumber={i + 1} width={pageWidth} />
@@ -93,7 +93,7 @@ function ResumeNew() {
                 ))}
             </Document>
           ) : (
-            <p style={{ margin: 0, color: "var(--text-secondary)" }}>
+            <p className="m-0 text-xs text-text-muted">
               Inline preview unavailable. Use the Download PDF or Open in New Tab
               buttons above to view the resume.
             </p>

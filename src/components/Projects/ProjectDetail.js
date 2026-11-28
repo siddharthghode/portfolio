@@ -1,7 +1,5 @@
 import React from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { BsGithub } from "react-icons/bs";
-import { FiArrowLeft, FiArrowRight, FiExternalLink } from "react-icons/fi";
 import { PROJECTS } from "../../data/portfolioData";
 
 const TOC_SECTIONS = [
@@ -33,69 +31,49 @@ function ProjectDetail() {
     projectIndex < PROJECTS.length - 1 ? PROJECTS[projectIndex + 1] : null;
 
   return (
-    <section className="eng-section eng-section-compact">
-      <div className="eng-container">
-        <div style={{ marginBottom: "24px" }}>
+    <section className="w-full py-12 bg-surface-canvas">
+      <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-6">
           <Link
             to="/projects"
-            className="btn-eng btn-eng-ghost btn-eng-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono text-text-muted hover:text-text-primary hover:bg-surface-subtle border border-border-subtle transition-colors"
           >
-            <FiArrowLeft size={14} aria-hidden="true" />
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+              arrow_back
+            </span>
             <span>Back to All Projects</span>
           </Link>
         </div>
 
-        <header
-          style={{
-            paddingBottom: "28px",
-            marginBottom: "32px",
-            borderBottom: "1px solid var(--border-subtle)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "10px",
-              marginBottom: "12px",
-            }}
-          >
-            <span className="project-num">CASE STUDY {project.number}</span>
-            <span className="project-category-badge">{project.category}</span>
+        <header className="pb-7 mb-8 border-b border-border-subtle">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="font-mono text-xs text-text-muted">
+              CASE STUDY {project.number}
+            </span>
+            <span className="px-2 py-0.5 rounded bg-accent-tint text-primary font-mono text-[10px] font-semibold uppercase tracking-wider">
+              {project.category}
+            </span>
           </div>
 
-          <h1
-            style={{
-              margin: "0 0 10px",
-              fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-            }}
-          >
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-2.5">
             {project.title}
           </h1>
 
-          <p
-            style={{
-              margin: "0 0 20px",
-              maxWidth: "780px",
-              fontSize: "1.02rem",
-              color: "var(--text-secondary)",
-            }}
-          >
+          <p className="text-sm sm:text-base text-text-muted max-w-3xl leading-relaxed mb-5">
             {project.tagline}
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+          <div className="flex flex-wrap gap-2.5">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-eng btn-eng-secondary btn-eng-sm"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface-card border border-border-subtle text-text-primary text-xs font-mono font-medium hover:bg-surface-subtle hover:border-border-strong transition-colors"
               >
-                <BsGithub size={15} aria-hidden="true" />
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  code
+                </span>
                 <span>GitHub Repository</span>
               </a>
             )}
@@ -104,116 +82,170 @@ function ProjectDetail() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-eng btn-eng-primary btn-eng-sm"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-primary-container text-on-primary text-xs font-mono font-medium hover:bg-accent-hover transition-colors shadow-xs"
               >
-                <FiExternalLink size={14} aria-hidden="true" />
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  open_in_new
+                </span>
                 <span>Live Deployment</span>
               </a>
             )}
           </div>
         </header>
 
-        <div className="case-study-layout">
-          <aside className="case-toc" aria-label="Case study sections">
-            <h2 className="case-toc-title">On This Page</h2>
-            <ul className="case-toc-list">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <aside
+            className="lg:col-span-3 lg:sticky lg:top-20 bg-surface-subtle border border-border-subtle rounded-lg p-4"
+            aria-label="Case study sections"
+          >
+            <h2 className="font-mono text-[11px] uppercase tracking-wider text-text-muted font-semibold mb-2.5">
+              On This Page
+            </h2>
+            <ul className="space-y-1 list-none p-0 m-0">
               {TOC_SECTIONS.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
+                  <a
+                    href={`#${item.id}`}
+                    className="block px-2 py-1 rounded text-xs text-text-muted hover:text-primary hover:bg-surface-card transition-colors"
+                  >
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </aside>
 
-          <div>
-            <section id="overview" className="case-section-block">
-              <h2>1. Project Overview</h2>
-              <p>{project.overview}</p>
+          <div className="lg:col-span-9 space-y-8">
+            <section id="overview" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                1. Project Overview
+              </h2>
+              <p className="text-sm text-text-muted leading-relaxed m-0">
+                {project.overview}
+              </p>
             </section>
 
-            <section id="problem" className="case-section-block">
-              <h2>2. Problem Statement</h2>
-              <p>{project.problemStatement}</p>
+            <section id="problem" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                2. Problem Statement
+              </h2>
+              <p className="text-sm text-text-muted leading-relaxed m-0">
+                {project.problemStatement}
+              </p>
             </section>
 
-            <section id="goals" className="case-section-block">
-              <h2>3. Goals and Requirements</h2>
-              <ul className="case-list">
+            <section id="goals" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                3. Goals and Requirements
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.goals.map((goal) => (
                   <li key={goal}>{goal}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="architecture" className="case-section-block">
-              <h2>4. System Architecture</h2>
-              <p>{project.architecture.summary}</p>
-              <div className="arch-diagram-grid">
+            <section id="architecture" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                4. System Architecture
+              </h2>
+              <p className="text-sm text-text-muted leading-relaxed mb-4">
+                {project.architecture.summary}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                 {project.architecture.nodes.map((node) => (
-                  <div key={node.name} className="arch-node">
-                    <span className="arch-node-layer">{node.layer}</span>
-                    <span className="arch-node-name">{node.name}</span>
-                    <span className="arch-node-detail">{node.detail}</span>
+                  <div
+                    key={node.name}
+                    className="p-3.5 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-1"
+                  >
+                    <span className="font-mono text-[10px] font-semibold uppercase text-primary">
+                      {node.layer}
+                    </span>
+                    <span className="text-xs font-semibold text-text-primary">
+                      {node.name}
+                    </span>
+                    <span className="text-[11px] text-text-muted leading-relaxed">
+                      {node.detail}
+                    </span>
                   </div>
                 ))}
               </div>
-              <ul className="case-list">
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.architecture.flows.map((flow) => (
                   <li key={flow}>{flow}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="stack" className="case-section-block">
-              <h2>5. Technology Stack</h2>
-              <div className="tech-pill-row" style={{ marginBottom: 0 }}>
+            <section id="stack" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-3">
+                5. Technology Stack
+              </h2>
+              <div className="flex flex-wrap gap-1.5">
                 {project.techStack.map((tech) => (
-                  <span key={tech} className="tech-pill">
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary"
+                  >
                     {tech}
                   </span>
                 ))}
               </div>
             </section>
 
-            <section id="features" className="case-section-block">
-              <h2>6. Key Features</h2>
-              <ul className="case-list">
+            <section id="features" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                6. Key Features
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.keyFeatures.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="implementation" className="case-section-block">
-              <h2>7. Technical Implementation</h2>
-              <ul className="case-list">
+            <section id="implementation" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                7. Technical Implementation
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.implementation.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="database" className="case-section-block">
-              <h2>8. Database &amp; State Design</h2>
-              <p>
+            <section id="database" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                8. Database &amp; State Design
+              </h2>
+              <p className="text-sm text-text-primary mb-1">
                 <strong>Engine / Model:</strong> {project.databaseDesign.engine}
               </p>
-              <p>{project.databaseDesign.notes}</p>
-              <div className="schema-table-wrap">
-                <table className="schema-table">
+              <p className="text-sm text-text-muted mb-3">
+                {project.databaseDesign.notes}
+              </p>
+              <div className="overflow-x-auto border border-border-subtle rounded-lg bg-surface-card">
+                <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr>
-                      <th>Entity / Layer</th>
-                      <th>Key Fields / Structure</th>
-                      <th>Constraints / Purpose</th>
+                    <tr className="bg-surface-subtle border-b border-border-subtle font-mono text-[11px] uppercase text-text-muted">
+                      <th className="py-2.5 px-3.5 font-semibold">Entity / Layer</th>
+                      <th className="py-2.5 px-3.5 font-semibold">Key Fields / Structure</th>
+                      <th className="py-2.5 px-3.5 font-semibold">Constraints / Purpose</th>
                     </tr>
                   </thead>
                   <tbody>
                     {project.databaseDesign.tables.map((row) => (
-                      <tr key={row.name}>
-                        <td>{row.name}</td>
-                        <td>{row.columns}</td>
-                        <td>{row.constraints}</td>
+                      <tr key={row.name} className="border-b border-border-subtle last:border-b-0">
+                        <td className="py-2.5 px-3.5 font-mono text-text-primary font-medium align-top">
+                          {row.name}
+                        </td>
+                        <td className="py-2.5 px-3.5 text-text-muted align-top">
+                          {row.columns}
+                        </td>
+                        <td className="py-2.5 px-3.5 text-text-muted align-top">
+                          {row.constraints}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -221,46 +253,49 @@ function ProjectDetail() {
               </div>
             </section>
 
-            <section id="challenges" className="case-section-block">
-              <h2>9. Engineering Challenges</h2>
-              <ul className="case-list">
+            <section id="challenges" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                9. Engineering Challenges
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.challenges.map((challenge) => (
                   <li key={challenge}>{challenge}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="testing" className="case-section-block">
-              <h2>10. Testing and Quality Assurance</h2>
-              <ul className="case-list">
+            <section id="testing" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-2.5">
+                10. Testing and Quality Assurance
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-text-muted m-0">
                 {project.testingQa.map((qa) => (
                   <li key={qa}>{qa}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="demo" className="case-section-block">
-              <h2>11. Screenshots &amp; Terminal Demonstrations</h2>
+            <section id="demo" className="pb-7 border-b border-border-subtle">
+              <h2 className="text-lg font-semibold text-text-primary mb-3">
+                11. Screenshots &amp; Terminal Demonstrations
+              </h2>
               {project.screenshot && (
-                <div
-                  className="project-thumb-wrap"
-                  style={{ marginBottom: "18px" }}
-                >
+                <div className="rounded-lg overflow-hidden border border-border-subtle bg-surface-subtle mb-4">
                   <img
                     src={project.screenshot}
                     alt={project.screenshotAlt || project.title}
-                    style={{ maxHeight: "440px" }}
+                    className="w-full max-h-[440px] object-cover block"
                   />
                 </div>
               )}
               {project.terminalDemo && (
-                <div className="terminal-block">
-                  <div className="terminal-header">
+                <div className="bg-surface-subtle rounded-lg border border-border-subtle p-4 font-mono text-xs">
+                  <div className="flex items-center justify-between pb-2 mb-3 border-b border-border-subtle text-[11px] text-text-muted">
                     <span>{project.terminalDemo.title}</span>
                     <span>terminal</span>
                   </div>
-                  <pre className="terminal-body">
-                    <span className="terminal-cmd">
+                  <pre className="m-0 text-[11px] leading-relaxed text-text-primary overflow-x-auto whitespace-pre-wrap">
+                    <span className="text-text-muted">
                       $ {project.terminalDemo.command}
                     </span>
                     {"\n\n"}
@@ -270,45 +305,40 @@ function ProjectDetail() {
               )}
             </section>
 
-            <section id="links" className="case-section-block">
-              <h2>12. GitHub Repository &amp; 13. Live Deployment</h2>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-                  gap: "14px",
-                }}
-              >
-                <div className="arch-node">
-                  <span className="arch-node-layer">GitHub Repository</span>
+            <section id="links" className="pb-4">
+              <h2 className="text-lg font-semibold text-text-primary mb-3">
+                12. GitHub Repository &amp; 13. Live Deployment
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-1">
+                  <span className="font-mono text-[10px] font-semibold uppercase text-primary">
+                    GitHub Repository
+                  </span>
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="arch-node-name"
-                    style={{ color: "var(--accent-light)", wordBreak: "break-all" }}
+                    className="font-mono text-xs font-semibold text-primary hover:underline break-all"
                   >
                     {project.githubUrl}
                   </a>
-                  {project.githubNote && (
-                    <span className="arch-node-detail">{project.githubNote}</span>
-                  )}
                 </div>
 
-                <div className="arch-node">
-                  <span className="arch-node-layer">Live Deployment</span>
+                <div className="p-4 rounded-lg bg-surface-subtle border border-border-subtle flex flex-col gap-1">
+                  <span className="font-mono text-[10px] font-semibold uppercase text-primary">
+                    Live Deployment
+                  </span>
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="arch-node-name"
-                      style={{ color: "var(--accent-light)", wordBreak: "break-all" }}
+                      className="font-mono text-xs font-semibold text-primary hover:underline break-all"
                     >
                       {project.liveUrl}
                     </a>
                   ) : (
-                    <span className="arch-node-detail">
+                    <span className="text-xs text-text-muted">
                       Not deployed publicly (CLI / infrastructure / local workflow).
                     </span>
                   )}
@@ -318,22 +348,17 @@ function ProjectDetail() {
 
             <nav
               aria-label="Case study pagination"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "space-between",
-                gap: "12px",
-                paddingTop: "24px",
-                borderTop: "1px solid var(--border-subtle)",
-              }}
+              className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-border-subtle"
             >
               <div>
                 {prevProject && (
                   <Link
                     to={`/projects/${prevProject.slug}`}
-                    className="btn-eng btn-eng-secondary btn-eng-sm"
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface-card border border-border-subtle text-text-primary text-xs font-mono hover:bg-surface-subtle transition-colors"
                   >
-                    <FiArrowLeft size={14} aria-hidden="true" />
+                    <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                      arrow_back
+                    </span>
                     <span>{prevProject.shortTitle}</span>
                   </Link>
                 )}
@@ -342,10 +367,12 @@ function ProjectDetail() {
                 {nextProject && (
                   <Link
                     to={`/projects/${nextProject.slug}`}
-                    className="btn-eng btn-eng-secondary btn-eng-sm"
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface-card border border-border-subtle text-text-primary text-xs font-mono hover:bg-surface-subtle transition-colors"
                   >
                     <span>{nextProject.shortTitle}</span>
-                    <FiArrowRight size={14} aria-hidden="true" />
+                    <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                      arrow_forward
+                    </span>
                   </Link>
                 )}
               </div>

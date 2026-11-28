@@ -13,7 +13,7 @@ function Home() {
       <Projects />
       <EngineeringSection />
       <SkillsSection />
-      <AboutSection showCalendar={false} />
+      <AboutSection showCalendar />
       <ContactSection />
     </>
   );

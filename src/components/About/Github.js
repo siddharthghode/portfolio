@@ -14,13 +14,13 @@ class CalendarErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--text-muted)" }}>
+        <p className="m-0 text-xs text-text-muted">
           Contribution graph unavailable offline. View activity directly on{" "}
           <a
             href="https://github.com/siddharthghode"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "var(--accent-light)" }}
+            className="text-primary hover:underline font-medium"
           >
             github.com/siddharthghode
           </a>
@@ -34,51 +34,42 @@ class CalendarErrorBoundary extends React.Component {
 
 function Github() {
   return (
-    <div className="github-cal-card">
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-          marginBottom: "18px",
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: "1rem",
-            fontWeight: 600,
-            color: "var(--text-primary)",
-          }}
-        >
-          GitHub Contribution Activity
-        </h3>
+    <div className="mt-6 p-5 rounded-lg border border-border-subtle bg-surface-card shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-border-subtle">
+        <div className="flex items-center gap-2">
+          <span
+            className="material-symbols-outlined text-primary text-[18px]"
+            aria-hidden="true"
+          >
+            calendar_month
+          </span>
+          <h3 className="text-sm font-semibold text-text-primary m-0">
+            GitHub Contribution Activity
+          </h3>
+        </div>
         <a
+          className="font-mono text-xs text-primary hover:underline"
           href="https://github.com/siddharthghode"
-          target="_blank"
           rel="noopener noreferrer"
-          className="mono"
-          style={{ fontSize: "0.8rem", color: "var(--accent-light)" }}
+          target="_blank"
         >
           @siddharthghode
         </a>
       </div>
 
       <CalendarErrorBoundary>
-        <div style={{ color: "var(--text-secondary)" }}>
+        <div className="overflow-x-auto pb-2 text-text-muted">
           <GitHubCalendar
             username="siddharthghode"
-            blockSize={13}
+            blockSize={12}
             blockMargin={4}
-            fontSize={13}
+            fontSize={12}
             theme={{
-              level0: "#18181b",
-              level1: "#3b2369",
-              level2: "#5b21b6",
-              level3: "#7c3aed",
-              level4: "#a78bfa",
+              level0: "#F3F4F6",
+              level1: "#EDE9FE",
+              level2: "#C4B5FD",
+              level3: "#8B5CF6",
+              level4: "#7456D8",
             }}
           />
         </div>

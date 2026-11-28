@@ -8,9 +8,10 @@ import profilePicture from "../Assets/profile_picture.jpeg";
 export const PROFILE = {
   name: "Siddharth Ghode",
   initials: "SG",
-  role: "Software Engineer",
+  badge: "SWE",
+  role: "Software Engineer — Backend & Systems",
   headline:
-    "Building reliable backend systems, developer tools, and practical software infrastructure.",
+    "Engineering practical systems from database locks to Linux sockets. Designing resilient backend services, predictable concurrency, and developer tooling.",
   location: "Pune, India",
   availability: "Open to opportunities",
   email: "siddharthghode59911@gmail.com",
@@ -26,6 +27,13 @@ export const PROJECTS = [
     slug: "university-library-platform",
     number: "01",
     category: "Backend & Full-Stack",
+    indexBadge: "Featured Architecture",
+    domainLabel: "Distributed Concurrency",
+    indexTag: "Core API",
+    indexTitle: "01 / Library Platform Core",
+    indexSummary:
+      "Distributed book lending, Redis caching, and PostgreSQL transactional row-level isolation.",
+    metaRight: "173 tests · 84% cov",
     title: "University Library Management & Recommendation Platform",
     shortTitle: "Library & Recommendation Platform",
     tagline:
@@ -180,6 +188,13 @@ export const PROJECTS = [
     slug: "portpilot",
     number: "02",
     category: "Systems & CLI",
+    indexBadge: "CLI & Daemon",
+    domainLabel: "Linux Systems",
+    indexTag: "Daemon",
+    indexTitle: "02 / PortPilot",
+    indexSummary:
+      "Linux kernel socket inspector & /proc process daemon for safe port conflict resolution.",
+    metaRight: "POSIX Compliant",
     title: "PortPilot — Linux Port and Process Management CLI",
     shortTitle: "PortPilot CLI",
     tagline:
@@ -318,6 +333,13 @@ export const PROJECTS = [
     slug: "portfoliohub",
     number: "03",
     category: "Backend & Full-Stack",
+    indexBadge: "Service API",
+    domainLabel: "Auth & Sessions",
+    indexTag: "Service",
+    indexTitle: "03 / PortfolioHub API",
+    indexSummary:
+      "13 DRF endpoints with SHA-256 stateful JWT sessions, device tracking, and audit logs.",
+    metaRight: "REST & JWT",
     title: "PortfolioHub — Full-Stack Portfolio Management Platform",
     shortTitle: "PortfolioHub",
     tagline:
@@ -459,6 +481,13 @@ export const PROJECTS = [
     slug: "kubepulse",
     number: "04",
     category: "Infrastructure",
+    indexBadge: "Infrastructure",
+    domainLabel: "Orchestration & Hardening",
+    indexTag: "K8s Suite",
+    indexTitle: "04 / KubePulse",
+    indexSummary:
+      "48 Kubernetes manifests, Helm charts, Kustomize overlays, and zero-trust pod security.",
+    metaRight: "48 K8s Manifests",
     title: "Kubepulse — Kubernetes Infrastructure & Hardened Deployment Suite",
     shortTitle: "Kubepulse (K8s)",
     tagline:
@@ -592,6 +621,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "backend-architecture",
     index: "01",
+    icon: "lock",
     title: "Backend Architecture",
     summary:
       "Modular Django applications and typed Python service layers built around clear separation of concerns and predictable failure handling.",
@@ -604,6 +634,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "api-design",
     index: "02",
+    icon: "api",
     title: "API Design & Auth",
     summary:
       "RESTful resource modeling with consistent status semantics, layered authentication, and defense-in-depth authorization.",
@@ -616,6 +647,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "database-engineering",
     index: "03",
+    icon: "query_stats",
     title: "Database Engineering",
     summary:
       "Relational schema design in PostgreSQL focused on transaction safety, row-level concurrency control, indexing, and Redis caching.",
@@ -628,6 +660,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "linux-internals",
     index: "04",
+    icon: "schema",
     title: "Linux Internals",
     summary:
       "Practical systems programming interacting directly with procfs, kernel socket tables, cgroups, and POSIX signals.",
@@ -640,6 +673,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "testing-reliability",
     index: "05",
+    icon: "deployed_code",
     title: "Testing & Reliability",
     summary:
       "Automated verification backed by pytest suites, coverage thresholds, static security scans, and CI gates.",
@@ -652,6 +686,7 @@ export const ENGINEERING_PILLARS = [
   {
     id: "containerization-infra",
     index: "06",
+    icon: "security",
     title: "Containerization & Infrastructure",
     summary:
       "Multi-stage Docker builds, Kubernetes orchestration with Helm and Kustomize, and hardened container runtime security.",
@@ -670,20 +705,24 @@ export const ENGINEERING_DIAGRAMS = [
     source: "Recommondation_system · backend/borrows/views.py",
     steps: [
       {
-        label: "1. HTTP Request",
+        label: "HTTP Request",
         detail: "POST /borrows/request/ (Concurrent requests for last copy)",
+        tone: "default",
       },
       {
-        label: "2. transaction.atomic()",
+        label: "transaction.atomic()",
         detail: "Open PostgreSQL transaction boundary",
+        tone: "primary",
       },
       {
-        label: "3. select_for_update()",
+        label: "select_for_update()",
         detail: "Acquire exclusive row lock on Book & Borrow; T2 blocks until T1 commits",
+        tone: "default",
       },
       {
-        label: "4. Guard & Commit",
+        label: "Guard & Commit",
         detail: "Verify quantity > 0 & UniqueConstraint -> decrement stock -> HTTP 201 / 400",
+        tone: "success",
       },
     ],
   },
@@ -693,20 +732,24 @@ export const ENGINEERING_DIAGRAMS = [
     source: "PortPilot · scanner.py & process_manager.py",
     steps: [
       {
-        label: "1. Socket Scan",
+        label: "Socket Scan",
         detail: "psutil.net_connections() -> fallback to ss & /proc/net/tcp|udp",
+        tone: "default",
       },
       {
-        label: "2. cgroup Inspect",
+        label: "cgroup Inspect",
         detail: "Read /proc/<pid>/cgroup for systemd unit or Docker container",
+        tone: "primary",
       },
       {
-        label: "3. Safety Checks",
+        label: "Safety Checks",
         detail: "Block PID 0/1/daemons, verify UID === os.getuid() & create_time",
+        tone: "danger",
       },
       {
-        label: "4. Graceful Stop",
+        label: "Graceful Stop",
         detail: "SIGTERM to process tree -> poll port release -> optional SIGKILL",
+        tone: "success",
       },
     ],
   },
@@ -716,20 +759,24 @@ export const ENGINEERING_DIAGRAMS = [
     source: "Kubepulse · Dockerfile & manifests/12-security-network",
     steps: [
       {
-        label: "1. Multi-Stage Build",
+        label: "Multi-Stage Build",
         detail: "Node 20 Alpine build -> copy dist to Nginx Alpine (<30MB runtime)",
+        tone: "default",
       },
       {
-        label: "2. NetworkPolicy",
+        label: "NetworkPolicy",
         detail: "Default-deny baseline allowing only explicit Ingress/pod selectors",
+        tone: "primary",
       },
       {
-        label: "3. SecurityContext",
+        label: "SecurityContext",
         detail: "runAsNonRoot: true (UID 10001), readOnlyRootFilesystem, drop ALL caps",
+        tone: "default",
       },
       {
-        label: "4. Zero-Downtime",
+        label: "Zero-Downtime",
         detail: "Readiness probe /health + maxUnavailable: 0 + PodDisruptionBudget",
+        tone: "success",
       },
     ],
   },
@@ -739,20 +786,24 @@ export const ENGINEERING_DIAGRAMS = [
     source: "PortfolioHub · authentication.py & session_utils.py",
     steps: [
       {
-        label: "1. Key & Hash",
+        label: "Key & Hash",
         detail: "Generate 32-byte key -> store SHA-256 hash in UserSession -> embed sid in JWT",
+        tone: "default",
       },
       {
-        label: "2. Auth Check",
+        label: "Auth Check",
         detail: "SessionJWTAuthentication verifies JWT signature + UserSession.is_active",
+        tone: "primary",
       },
       {
-        label: "3. Audit Trail",
+        label: "Audit Trail",
         detail: "Record SecurityEvent (8 types) with client IP, browser, OS & device type",
+        tone: "default",
       },
       {
-        label: "4. Instant Revoke",
+        label: "Instant Revoke",
         detail: "Revoke single or other sessions atomically -> immediate HTTP 401 on reuse",
+        tone: "success",
       },
     ],
   },
@@ -760,42 +811,160 @@ export const ENGINEERING_DIAGRAMS = [
 
 export const TECHNICAL_SKILLS = [
   {
-    category: "Backend",
-    items: ["Python", "Django", "DRF", "REST APIs", "JWT", "OAuth 2.0"],
+    category: "Programming Languages",
+    icon: "code",
+    items: [
+      "Python",
+      "Java",
+      "JavaScript (ES6+)",
+      "C",
+      "C++",
+      "SQL",
+      "Bash",
+      "x86 Assembly",
+    ],
   },
   {
-    category: "Databases",
-    items: ["PostgreSQL", "Redis", "SQLite", "SQL"],
+    category: "Backend Engineering",
+    icon: "dns",
+    items: [
+      "Django",
+      "Django REST Framework",
+      "Spring Boot",
+      "Spring Data JPA",
+      "REST API Design",
+      "CRUD Operations",
+      "JWT Auth",
+      "OAuth 2.0",
+      "RBAC",
+      "Argon2 / bcrypt",
+      "Media & File Uploads",
+      "API Pagination & Filtering",
+    ],
   },
   {
-    category: "Systems",
-    items: ["Linux", "Bash", "/proc", "Process Management", "POSIX Signals"],
+    category: "Frontend Development",
+    icon: "web",
+    items: [
+      "React",
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "Bootstrap",
+      "React Router",
+      "Axios",
+      "Zustand",
+      "TanStack Query",
+      "Recharts",
+      "HTML5",
+      "CSS3",
+    ],
   },
   {
-    category: "Infrastructure",
-    items: ["Docker", "Kubernetes", "Helm", "Kustomize", "Nginx"],
+    category: "Databases, Storage & Caching",
+    icon: "database",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "MongoDB",
+      "Redis",
+      "Supabase",
+      "Relational Design",
+      "Normalization",
+      "Query Optimization",
+      "Transactions & Concurrency",
+      "Row-level Locking",
+      "Distributed Locking",
+      "Cache-Aside",
+    ],
   },
   {
-    category: "Frontend",
-    items: ["React", "JavaScript", "Tailwind CSS"],
+    category: "DevOps & Deployment",
+    icon: "cloud",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Gunicorn",
+      "GitHub Actions",
+      "CI/CD Pipelines",
+      "Render",
+      "Supabase",
+      "Linux Server Admin",
+      "Multi-stage Builds",
+    ],
   },
   {
-    category: "Testing",
-    items: ["pytest", "GitHub Actions", "Bandit", "Automated Testing"],
+    category: "Testing & API Tooling",
+    icon: "check_circle",
+    items: [
+      "Pytest",
+      "pytest-django",
+      "DRF APIClient",
+      "Postman",
+      "cURL",
+      "Automated & Integration Testing (170+ Test Suites)",
+    ],
+  },
+  {
+    category: "Systems & Linux Utilities",
+    icon: "terminal",
+    items: [
+      "Linux (Debian/Ubuntu)",
+      "Git & GitHub",
+      "VS Code",
+      "SSH / CLI Workflows",
+      "CMake",
+      "g++",
+      "GnuPG",
+      "i3wm",
+      "Alacritty",
+      "dmenu",
+      "py3status",
+      "Terminal Tooling",
+    ],
+  },
+  {
+    category: "ML & Data Engineering",
+    icon: "query_stats",
+    items: [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "TF-IDF",
+      "Cosine Similarity",
+      "Collaborative Filtering",
+      "Recommendation Systems",
+      "Data Preprocessing",
+    ],
+  },
+  {
+    category: "Core Engineering Concepts",
+    icon: "schema",
+    items: [
+      "OOP",
+      "DSA",
+      "REST Architecture",
+      "Concurrency Control",
+      "ACID Transactions",
+      "Modular Architecture",
+      "API Security & Hardening",
+    ],
   },
 ];
 
 export const ABOUT_DATA = {
   heading: "Engineering practical systems from database locks to Linux sockets.",
   paragraphs: [
-    "I am a Software Engineer based in Pune, India, focused on backend architecture, relational database engineering, Linux systems tooling, and containerized infrastructure.",
-    "My work centers on building software that holds up under real operational constraints—designing REST APIs with transaction-safe concurrency controls, writing Linux developer utilities that read directly from /proc and safely manage POSIX process trees, and packaging workloads with Docker, Nginx, Helm, and Kubernetes security policies.",
-    "Across these systems, I prioritize clean module boundaries, automated verification with pytest and static security scans, and clear architectural documentation over unnecessary complexity.",
+    "I am a Software Engineer based in Pune, India, specializing in backend development, distributed architecture, and systems engineering. My work focuses on building robust server-side infrastructures that remain predictable, secure, and performant even when dealing with real-world concurrent execution constraints.",
+    "My primary core revolves around Python and Django alongside Java with Spring Boot. I have an abiding interest in relational schema design, query plan auditing, caching invalidation with Redis, and containerized microservice deployments with Docker and Linux socket mechanics. I believe that engineering elegance comes from clean data boundaries and transparent code paths rather than bloated layers of abstraction.",
+    "When approaching new system problems, my first instincts are to audit isolation levels, measure thread or process boundaries, and automate CI/CD test gates. I value continuous learning, deterministic build pipelines, and collaborating with teams driven by technical excellence.",
   ],
   facts: [
-    { label: "Location", value: "Pune, India" },
-    { label: "Primary Stack", value: "Python, Django / DRF, PostgreSQL, Redis" },
-    { label: "Systems & Infra", value: "Linux, Docker, Kubernetes, Nginx, Bash" },
-    { label: "Education", value: "M.Sc. Computer Science, Savitribai Phule Pune University" },
+    { label: "Location", value: "Pune, India (Open to Relocation & Remote)" },
+    { label: "Primary Stack", value: "Python, Django, PostgreSQL, Redis" },
+    { label: "Systems & Infra", value: "Linux, Docker, Microservices, CI/CD" },
+    { label: "Education", value: "M.Sc. Computer Science · Savitribai Phule Pune University" },
   ],
 };

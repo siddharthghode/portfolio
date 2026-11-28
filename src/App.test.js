@@ -7,6 +7,10 @@ jest.mock("react-pdf", () => ({
   pdfjs: { version: "2.12.313", GlobalWorkerOptions: { workerSrc: "" } },
 }));
 
+jest.mock("react-github-calendar", () => () => (
+  <div data-testid="github-calendar" />
+));
+
 describe("Siddharth Ghode Portfolio", () => {
   beforeEach(() => {
     window.history.pushState({}, "", "/");
@@ -47,19 +51,6 @@ describe("Siddharth Ghode Portfolio", () => {
       screen.getByRole("heading", { name: /Kubepulse/i })
     ).toBeInTheDocument();
 
-    expect(
-      screen.getByAltText(/Library Management System and Book Recommendation Platform/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(/PortPilot Linux CLI inspection/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(/PortfolioHub active device sessions/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(/Kubepulse Kubernetes deployment suite/i)
-    ).toBeInTheDocument();
-
     fireEvent.click(screen.getByRole("button", { name: "Systems & CLI" }));
     expect(
       screen.getByRole("heading", {
@@ -71,28 +62,37 @@ describe("Siddharth Ghode Portfolio", () => {
     ).not.toBeInTheDocument();
   });
 
-  test("renders Engineering Approach and Technical Skills categories", () => {
+  test("renders Engineering Approach and all 9 Stitch Technical Skills categories", () => {
     render(<App />);
     expect(
-      screen.getByRole("heading", { name: /Engineering Approach/i })
+      screen.getByRole("heading", { name: /Engineering Approach & Mental Models/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Backend" })
+      screen.getByRole("heading", { name: "Programming Languages" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Databases" })
+      screen.getByRole("heading", { name: "Backend Engineering" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Systems" })
+      screen.getByRole("heading", { name: "Frontend Development" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Infrastructure" })
+      screen.getByRole("heading", { name: "Databases, Storage & Caching" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Frontend" })
+      screen.getByRole("heading", { name: "DevOps & Deployment" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Testing" })
+      screen.getByRole("heading", { name: "Testing & API Tooling" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Systems & Linux Utilities" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "ML & Data Engineering" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Core Engineering Concepts" })
     ).toBeInTheDocument();
   });
 
