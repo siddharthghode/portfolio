@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { PROJECTS } from "../../data/portfolioData";
+import DemoCredentialsBox from "./DemoCredentialsBox";
 
 const TOC_SECTIONS = [
   { id: "overview", label: "1. Overview" },
@@ -344,6 +345,9 @@ function ProjectDetail() {
                   )}
                 </div>
               </div>
+              {project.demoCredentials && (
+                <DemoCredentialsBox credentials={project.demoCredentials} />
+              )}
             </section>
 
             <nav

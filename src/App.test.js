@@ -98,6 +98,11 @@ describe("Siddharth Ghode Portfolio", () => {
 
   test("navigates to dedicated project case study page with all sections", () => {
     render(<App />);
+    expect(
+      screen.getByRole("link", { name: /Live Demo/i })
+    ).toHaveAttribute("href", "https://library-recommondation.duckdns.org/");
+    expect(screen.getByText("demo_student")).toBeInTheDocument();
+
     const caseStudyLinks = screen.getAllByRole("link", {
       name: /Read Case Study/i,
     });
@@ -115,6 +120,17 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getByRole("heading", { name: /10\. Testing and Quality Assurance/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "https://library-recommondation.duckdns.org/",
+      })
+    ).toHaveAttribute("href", "https://library-recommondation.duckdns.org/");
+    expect(screen.getByText("demo_student")).toBeInTheDocument();
+    expect(screen.getByText("DemoStudent@123")).toBeInTheDocument();
+    expect(screen.getByText("demo.student@library.local")).toBeInTheDocument();
+    expect(screen.getByText("STU-DEMO-001")).toBeInTheDocument();
+    expect(screen.getByText("computer science (Year 2)")).toBeInTheDocument();
+    expect(screen.getByText("approved")).toBeInTheDocument();
   });
 
   test("renders resume and contact routes cleanly", () => {

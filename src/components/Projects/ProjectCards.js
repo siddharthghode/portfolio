@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import DemoCredentialsBox from "./DemoCredentialsBox";
 
 function ProjectCard({ project, featured = false, wide = false }) {
   if (featured) {
@@ -98,6 +99,9 @@ function ProjectCard({ project, featured = false, wide = false }) {
                 </>
               )}
             </div>
+            {project.demoCredentials && (
+              <DemoCredentialsBox credentials={project.demoCredentials} compact />
+            )}
           </div>
 
           {/* Terminal Preview / Benchmark snippet */}
@@ -268,6 +272,11 @@ function ProjectCard({ project, featured = false, wide = false }) {
             </span>
           ))}
         </div>
+        {project.demoCredentials && (
+          <div className="mb-4">
+            <DemoCredentialsBox credentials={project.demoCredentials} compact />
+          </div>
+        )}
       </div>
 
       <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2 text-xs font-mono">

@@ -57,7 +57,18 @@ export const PROJECTS = [
       "Hybrid TF-IDF + collaborative filtering engine",
     ],
     githubUrl: "https://github.com/siddharthghode/Recommondation_system",
-    liveUrl: "https://recommondation-system-1.onrender.com",
+    liveUrl: "https://library-recommondation.duckdns.org/",
+    demoCredentials: {
+      label: "Demo Student Credentials",
+      fields: [
+        { label: "Username", value: "demo_student" },
+        { label: "Password", value: "DemoStudent@123" },
+        { label: "Email", value: "demo.student@library.local" },
+        { label: "Student ID", value: "STU-DEMO-001" },
+        { label: "Department", value: "computer science (Year 2)" },
+        { label: "Approval Status", value: "approved" },
+      ],
+    },
     screenshot: libraryPlatformImg,
     screenshotAlt:
       "Library Management System and Book Recommendation Platform showcase banner",
