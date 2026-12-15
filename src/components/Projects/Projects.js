@@ -16,7 +16,7 @@ function Projects({ standalone = false }) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className={`w-full border-t border-border-subtle py-14 lg:py-20 bg-surface-subtle ${
+      className={`w-full border-t border-border-subtle py-14 lg:py-20 bg-surface-subtle/75 ${
         standalone ? "border-t-0 py-12 lg:py-16" : ""
       }`}
     >

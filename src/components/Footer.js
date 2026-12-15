@@ -6,7 +6,7 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-border-subtle bg-surface-canvas py-8">
+    <footer className="relative z-10 w-full border-t border-border-subtle bg-white/80 backdrop-blur-sm py-8">
       <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-text-muted">
           <span>

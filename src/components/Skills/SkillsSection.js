@@ -6,7 +6,7 @@ function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="w-full border-t border-border-subtle py-14 lg:py-20 bg-surface-subtle"
+      className="w-full border-t border-border-subtle py-14 lg:py-20 bg-surface-subtle/75"
     >
       <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-[640px] mb-8 lg:mb-10">

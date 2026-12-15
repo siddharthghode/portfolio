@@ -32,7 +32,7 @@ function ProjectDetail() {
     projectIndex < PROJECTS.length - 1 ? PROJECTS[projectIndex + 1] : null;
 
   return (
-    <section className="w-full py-12 bg-surface-canvas">
+    <section className="w-full py-12 bg-white/70">
       <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <Link

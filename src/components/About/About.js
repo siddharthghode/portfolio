@@ -8,7 +8,7 @@ function AboutSection({ standalone = false, showCalendar = true }) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className={`w-full border-t border-border-subtle py-14 lg:py-20 bg-surface-canvas ${
+      className={`w-full border-t border-border-subtle py-14 lg:py-20 bg-white/55 ${
         standalone ? "border-t-0 py-12 lg:py-16" : ""
       }`}
     >
