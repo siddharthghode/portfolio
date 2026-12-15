@@ -28,6 +28,9 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getByRole("link", { name: /Download Resume/i })
     ).toHaveAttribute("download", "Siddharth_Ghode_Resume.pdf");
+    const heroSection = document.getElementById("home");
+    expect(heroSection.querySelector(".flux-lines-container")).toBeInTheDocument();
+    expect(heroSection.querySelector("canvas.flux-lines-canvas")).toBeInTheDocument();
   });
 
   test("renders all 4 engineering projects and supports category filtering", () => {

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { PROFILE, PROJECTS } from "../data/portfolioData";
+import FluxLines from "./FluxLines/FluxLines";
 
 const SPECIALIZATIONS = [
   "Backend Engineering",
@@ -15,9 +16,35 @@ function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative w-full max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 lg:min-h-[calc(100vh-64px)] lg:flex lg:items-center"
+      className="relative w-full overflow-hidden bg-surface-canvas"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-10 items-start">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <FluxLines
+          colors={["#5b3bbe", "#7456d8", "#9076e8"]}
+          glow={1.6}
+          rimWidth={0.2}
+          lineWidth={1}
+          flowDirection="down"
+          mouseInteraction
+          clickSwirl
+          speed={0.45}
+          scale={1.6}
+          turbulence={1}
+          fluidity={0.1}
+          sharpness={2.5}
+          shimmer={1.5}
+          mouseStrength={1}
+          mouseRadius={0.35}
+          opacity={0.32}
+          intro
+          lightMode
+          transparent
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/90" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 lg:min-h-[calc(100vh-64px)] lg:flex lg:items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-10 items-start">
         {/* Left Column: Bio & Core Pitch */}
         <div className="flex flex-col items-start">
           {/* Profile Avatar */}
@@ -180,6 +207,7 @@ function Hero() {
             </div>
           </div>
         </aside>
+        </div>
       </div>
     </section>
   );
