@@ -142,20 +142,27 @@ function Hero() {
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {PROJECTS.map((project, idx) => (
                 <Link
                   key={project.slug}
                   to={`/projects/${project.slug}`}
-                  className="block p-3 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group"
+                  className="block p-2.5 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group"
                 >
-                  <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="font-semibold text-text-primary group-hover:text-primary">
-                      {project.indexTitle}
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono mb-0.5">
+                    <span className="font-semibold text-text-primary group-hover:text-primary flex items-center gap-1.5 min-w-0 truncate">
+                      {project.liveUrl && (
+                        <span
+                          className="inline-block w-1.5 h-1.5 rounded-full bg-[#10b981] shrink-0"
+                          title="Deployed live"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="truncate">{project.indexTitle}</span>
                     </span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded ${
-                        idx === 0
+                      className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                        idx === 0 || project.liveUrl
                           ? "text-primary bg-accent-tint"
                           : "text-text-muted bg-surface-card border border-border-subtle"
                       }`}
@@ -163,7 +170,7 @@ function Hero() {
                       {project.indexTag}
                     </span>
                   </div>
-                  <p className="text-[11px] text-text-muted font-sans leading-relaxed m-0">
+                  <p className="text-[11px] text-text-muted font-sans leading-snug m-0 truncate">
                     {project.indexSummary}
                   </p>
                 </Link>

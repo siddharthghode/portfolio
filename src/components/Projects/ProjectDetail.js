@@ -91,6 +91,20 @@ function ProjectDetail() {
                 <span>Live Deployment</span>
               </a>
             )}
+            {project.secondaryLiveUrls?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface-card border border-border-subtle text-text-primary text-xs font-mono font-medium hover:bg-surface-subtle hover:border-border-strong transition-colors"
+              >
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  link
+                </span>
+                <span>{link.label}</span>
+              </a>
+            ))}
           </div>
         </header>
 
@@ -330,14 +344,27 @@ function ProjectDetail() {
                     Live Deployment
                   </span>
                   {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-xs font-semibold text-primary hover:underline break-all"
-                    >
-                      {project.liveUrl}
-                    </a>
+                    <div className="flex flex-col gap-1.5">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs font-semibold text-primary hover:underline break-all"
+                      >
+                        {project.liveUrl}
+                      </a>
+                      {project.secondaryLiveUrls?.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[11px] text-text-muted hover:text-primary hover:underline break-all"
+                        >
+                          {link.label}: {link.url}
+                        </a>
+                      ))}
+                    </div>
                   ) : (
                     <span className="text-xs text-text-muted">
                       Not deployed publicly (CLI / infrastructure / local workflow).

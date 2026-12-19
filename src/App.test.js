@@ -32,11 +32,26 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(document.querySelector("canvas.flux-lines-canvas")).toBeInTheDocument();
   });
 
-  test("renders all 4 engineering projects and supports category filtering", () => {
+  test("renders all 7 engineering projects and supports category filtering", () => {
     render(<App />);
     expect(
       screen.getByRole("heading", {
         name: /University Library Management & Recommendation Platform/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /CloudNotify — Multi-Tenant Notification Delivery Platform/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /FileVault — Personal Cloud Storage Platform/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /InfraWatch — URL Shortener & Monitoring Platform/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -52,6 +67,16 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getByRole("heading", { name: /Kubepulse/i })
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Cloud & DevOps" }));
+    expect(
+      screen.getByRole("heading", {
+        name: /CloudNotify — Multi-Tenant Notification Delivery Platform/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: /PortPilot/i })
+    ).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Systems & CLI" }));
     expect(

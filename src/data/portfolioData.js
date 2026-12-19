@@ -58,6 +58,12 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/siddharthghode/Recommondation_system",
     liveUrl: "https://library-recommondation.duckdns.org/",
+    secondaryLiveUrls: [
+      {
+        label: "Django Admin",
+        url: "https://library-recommondation.duckdns.org/admin/login/?next=/admin/",
+      },
+    ],
     demoCredentials: {
       label: "Demo Student Credentials",
       fields: [
@@ -196,13 +202,467 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "portpilot",
+    slug: "cloudnotify",
     number: "02",
+    category: "Cloud & DevOps",
+    indexBadge: "Live on AWS",
+    domainLabel: "Async Delivery & IaC",
+    indexTag: "AWS Live",
+    indexTitle: "02 / CloudNotify (SES + WS)",
+    indexSummary:
+      "Multi-tenant SES email delivery platform with Celery/Redis, WebSockets, Terraform, Ansible & Jenkins.",
+    metaRight: "AWS EC2 · SES · CI/CD",
+    title: "CloudNotify — Multi-Tenant Notification Delivery Platform",
+    shortTitle: "CloudNotify",
+    tagline:
+      "Production-oriented multi-tenant email notification platform with Celery/Redis queues, real-time WebSockets, Amazon SESv2, and full Terraform/Ansible/Jenkins automation.",
+    summary:
+      "Deployed on AWS EC2 (ap-south-1) behind HTTPS with Django 5.2, Daphne ASGI, Celery 5.5, Redis 7, PostgreSQL 16, and React 19. Evolved from the AgencyHub DevOps codebase while reusing its modular Terraform VPC/IAM/security infrastructure, Ansible roles, and 12-stage Jenkins CI/CD pipeline.",
+    techStack: [
+      "AWS EC2 & SES",
+      "Django Channels",
+      "Celery",
+      "Redis 7",
+      "PostgreSQL 16",
+      "React 19",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "Caddy",
+    ],
+    highlights: [
+      "SHA-256 hashed one-time API keys (cn_live_...) & tenant isolation",
+      "Celery + Redis async delivery via Amazon SESv2 (IMDSv2 IAM role)",
+      "Live WebSocket status stream (PENDING -> PROCESSING -> SENT/FAILED)",
+      "5 Terraform modules, 5 Ansible roles & 12-stage Jenkins pipeline",
+    ],
+    githubUrl: "https://github.com/siddharthghode/cloudnotify",
+    liveUrl: "https://claoudyboom.duckdns.org/dashboard",
+    secondaryLiveUrls: [
+      {
+        label: "API Docs (Swagger)",
+        url: "https://claoudyboom.duckdns.org/api/docs/",
+      },
+      {
+        label: "Health Endpoint",
+        url: "https://claoudyboom.duckdns.org/api/health/",
+      },
+    ],
+    screenshot: null,
+    overview:
+      "CloudNotify is a multi-tenant email notification delivery platform built to ingest events from external applications over REST (X-API-Key authentication), persist them in PostgreSQL, queue asynchronous jobs in Redis/Celery, and deliver emails via Amazon SESv2. Originally transformed from the AgencyHub AWS/DevOps codebase, it reuses the custom VPC, Terraform modules, Ansible configuration management, and Jenkins CI/CD pipeline on AWS EC2 (ap-south-1) with HTTPS termination.",
+    problemStatement:
+      "Sending transactional notifications synchronously inside web request cycles causes latency spikes, lost messages during provider throttling, and poor observability. Multi-tenant notification services must also isolate API keys and event logs per application while eliminating static cloud credentials inside containers.",
+    goals: [
+      "Decouple event ingestion from email delivery using Celery workers and Redis queues with exponential backoff retries.",
+      "Isolate tenants with one-time SHA-256 hashed API keys, idempotency keys, and recipient unsubscribe suppression.",
+      "Stream real-time delivery status updates to the developer console over authenticated WebSockets.",
+      "Authenticate containerized workers to Amazon SESv2 via EC2 IAM instance role (IMDSv2 hop limit 2) with zero static AWS keys.",
+      "Automate provisioning, hardening, and zero-surprise rollouts with Terraform, Ansible, and a gated Jenkins pipeline.",
+    ],
+    architecture: {
+      summary:
+        "HTTPS reverse proxy (Caddy/Nginx) routes REST API and WebSocket upgrades to Daphne ASGI (Django 5.2 + DRF + Channels) and static traffic to the React 19 dashboard. PostgreSQL 16 and Redis 7 remain on an internal-only Docker network while Celery workers call Amazon SESv2 via IAM.",
+      nodes: [
+        {
+          layer: "Edge & TLS",
+          name: "Caddy / Nginx Reverse Proxy",
+          detail: "HTTPS termination, /api/*, /admin/*, /ws/* upgrade & SPA routing",
+        },
+        {
+          layer: "API & ASGI",
+          name: "Django 5.2 + Channels (Daphne)",
+          detail: "X-API-Key & JWT auth, drf-spectacular OpenAPI, /ws/notifications/",
+        },
+        {
+          layer: "Async Pipeline",
+          name: "Celery 5.5 + Redis 7",
+          detail: "Broker (db0), results (db1), rate-limit cache (db2), WS Pub/Sub (db3)",
+        },
+        {
+          layer: "AWS Delivery",
+          name: "Amazon SESv2 + PostgreSQL 16",
+          detail: "IAM role (IMDSv2 hop=2), idempotency keys, suppression lists",
+        },
+      ],
+      flows: [
+        "Event Ingestion: External app sends POST /api/events/ with X-API-Key -> hashes key with SHA-256 -> validates idempotency & suppression -> persists Event/Notification in PostgreSQL -> enqueues Celery task.",
+        "Async Delivery: Celery worker consumes task from Redis -> calls boto3 sesv2 using EC2 IAM role -> retries transient errors with exponential backoff -> publishes status transitions to Redis channel layer.",
+        "Real-Time Console: React 19 dashboard holds WebSocket /ws/notifications/ connection receiving live PENDING -> PROCESSING -> SENT/FAILED events.",
+      ],
+    },
+    keyFeatures: [
+      "Multi-tenant application registry issuing one-time cn_live_... API keys, storing only SHA-256 hashes and prefixes.",
+      "Tenant-isolated REST API and OpenAPI/Swagger UI (/api/docs/) powered by drf-spectacular.",
+      "Asynchronous Amazon SESv2 delivery via Celery 5.5 + Redis 7 with exponential backoff, idempotency keys, and unsubscribe suppression.",
+      "Real-time WebSocket status streaming via Django Channels 4.2 + Daphne ASGI + RedisChannelLayer.",
+      "React 19 + TypeScript + Vite + Tailwind CSS v4 + TanStack Query + Recharts developer console.",
+      "5 modular Terraform modules (compute, iam, networking, security, storage) provisioning custom VPC (10.20.0.0/16), EC2 t3.small, and least-privilege IAM.",
+      "5 Ansible roles (common, docker, security, nginx, application) plus hardened unprivileged container deployment.",
+      "12-stage Jenkins CI/CD pipeline covering Django checks, Ruff, pytest, Vitest, Docker build/push, manual deployment approval, EC2 rollout, and health verification.",
+    ],
+    implementation: [
+      "API Key Security & Tenant Isolation (apps/applications/): Raw API keys are returned once at registration; PostgreSQL stores only api_key_hash (SHA-256) and api_key_prefix. Every queryset scopes events and logs strictly to the authenticated application tenant.",
+      "Containerized IAM via IMDSv2 Hop Limit: Configured EC2 HttpPutResponseHopLimit=2 so the Dockerized celery-worker acquires temporary Amazon SESv2 credentials via the instance role (cloudnotify-dev-ses-send-policy) without storing static AWS keys.",
+      "Isolated Redis Topology: Partitioned Redis 7 across four logical databases—Celery broker (db 0), result backend (db 1), API throttling cache (db 2), and Django Channels WebSocket Pub/Sub (db 3).",
+      "Infrastructure & CI/CD Pipeline: Consolidated from the AgencyHub AWS stack onto a single custom VPC with EIP, deploying through a 12-stage Jenkinsfile with manual Stage 10 approval and post-deploy WebSocket handshake health probes.",
+    ],
+    databaseDesign: {
+      engine: "PostgreSQL 16 (Internal Docker Network)",
+      notes:
+        "Normalized multi-tenant schema separating user auth, registered applications, suppression lists, ingested events, and per-recipient delivery records.",
+      tables: [
+        {
+          name: "accounts_user",
+          columns: "email, role (UserRole choices), auth permissions, timestamps",
+          constraints: "Role-based access for developer console administration",
+        },
+        {
+          name: "applications_application",
+          columns: "name, owner FK, api_key_hash (SHA-256), api_key_prefix, is_active",
+          constraints: "Raw cn_live_... key never persisted; indexed hash lookup",
+        },
+        {
+          name: "applications_suppressedemail",
+          columns: "application FK, email, reason (SuppressionReason), created_at",
+          constraints: "Blocks delivery to unsubscribed or bounced recipients per tenant",
+        },
+        {
+          name: "notifications_event / notifications_notification",
+          columns: "idempotency key, payload, EventStatus, NotificationStatus, SES message id, retries",
+          constraints: "Tenant-scoped FK isolation; status transitions pushed via WS Pub/Sub",
+        },
+      ],
+    },
+    challenges: [
+      "Containerized IMDSv2 Access: Docker bridge networking adds a network hop, causing default IMDSv2 hop limit 1 to block IAM credentials inside Celery workers. Resolved by increasing HttpPutResponseHopLimit to 2.",
+      "Zero-Exposure Evolution from AgencyHub: Migrated the existing AgencyHub EC2 host (replacing legacy IP 15.206.68.162 with Elastic IP 16.4.65.113 and HTTPS domain) while preserving Terraform state, persistent Postgres volumes, and Jenkins automation.",
+      "Observing Async Lifecycle Safely: Added WebSocket upgrade handshake verification to post-deploy health checks so CI catches ASGI routing regressions alongside HTTP /api/health/.",
+    ],
+    testingQa: [
+      "16 backend pytest tests passing (80% coverage) against PostgreSQL 16 and Redis 7 with mocked boto3 SESv2 client and RedisChannelLayer WebSocket auth/isolation tests.",
+      "Ruff lint and format checks clean across 53 backend files.",
+      "6 frontend Vitest tests passing alongside ESLint, TypeScript (tsc -b), and Vite production build.",
+      "Full 6-container local Docker Compose E2E verified (rate limiting 429, idempotency, persistence across DB restarts, and live WS status frames).",
+    ],
+    terminalDemo: {
+      title: "12-Stage Jenkins CI/CD & Live Deployment Checks",
+      command: "curl -s https://claoudyboom.duckdns.org/api/health/",
+      output: [
+        "HTTP/2 200 OK  |  https://claoudyboom.duckdns.org/dashboard",
+        "HTTP/2 200 OK  |  https://claoudyboom.duckdns.org/api/docs/  (OpenAPI UI)",
+        "HTTP/2 200 OK  |  https://claoudyboom.duckdns.org/api/health/",
+        "",
+        "Jenkinsfile (12 stages): Checkout -> Backend Deps -> Django Check & Ruff",
+        "  -> Pytest (16/16, 80% cov) -> Frontend Deps -> Lint & Vitest (6/6)",
+        "  -> Vite Build -> Docker Build & Tag -> Registry Push",
+        "  -> Manual Approval -> EC2 Rollout & Migrations -> Health & WS Check",
+      ],
+    },
+  },
+  {
+    slug: "filevault",
+    number: "03",
+    category: "Backend & Full-Stack",
+    indexBadge: "Live on AWS",
+    domainLabel: "S3 & Cloud Storage",
+    indexTag: "AWS Live",
+    indexTitle: "03 / FileVault (AWS S3 + RDS)",
+    indexSummary:
+      "Personal cloud storage with Google OIDC, private S3 presigned URLs, RDS PostgreSQL & Terraform.",
+    metaRight: "EC2 · S3 · RDS · OIDC",
+    title: "FileVault — Personal Cloud Storage Platform",
+    shortTitle: "FileVault",
+    tagline:
+      "Secure personal cloud storage backed by private AWS S3, RDS PostgreSQL, Google OIDC authentication, and Terraform-provisioned infrastructure.",
+    summary:
+      "Full-stack cloud drive built with Django REST Framework, React 18 + TypeScript + shadcn/ui, AWS RDS PostgreSQL, and private AES-256 Amazon S3 storage accessed strictly via EC2 IAM roles and 120-second SigV4 presigned URLs.",
+    techStack: [
+      "AWS S3 & RDS",
+      "Terraform",
+      "Python",
+      "Django REST Framework",
+      "React 18",
+      "TypeScript",
+      "Google OIDC",
+      "SimpleJWT",
+      "Docker",
+      "Nginx",
+    ],
+    highlights: [
+      "Private AES-256 S3 bucket with 120s SigV4 presigned URLs",
+      "EC2 IAM instance profile (zero static AWS keys in production)",
+      "Google OIDC + 15m in-memory JWT + rotating httpOnly refresh cookie",
+      "Transactional quota locking (select_for_update) & S3 rollback cleanup",
+    ],
+    githubUrl: "https://github.com/siddharthghode/filevault",
+    liveUrl: "https://filevaultec2.duckdns.org/dashboard",
+    secondaryLiveUrls: [
+      {
+        label: "API Docs (Swagger)",
+        url: "https://filevaultec2.duckdns.org/api/docs/",
+      },
+      {
+        label: "Health Endpoint",
+        url: "https://filevaultec2.duckdns.org/health/",
+      },
+    ],
+    screenshot: null,
+    overview:
+      "FileVault is a production-oriented personal cloud storage platform combining a React 18 + TypeScript + shadcn/ui file explorer with a modular Django REST Framework backend (common, accounts, folders, files, storage). Infrastructure is provisioned with Terraform in ap-south-1 across EC2, private encrypted RDS PostgreSQL, least-privilege security groups, IAM instance profiles, and a fully private S3 bucket.",
+    problemStatement:
+      "Cloud file platforms face critical security and consistency traps: public S3 bucket misconfigurations, static IAM key leaks, password-handling attack surfaces, orphaned objects when database writes fail after upload, and race conditions letting concurrent uploads exceed user storage quotas.",
+    goals: [
+      "Eliminate static AWS keys and public S3 access using EC2 IAM instance profiles and short-lived presigned URLs.",
+      "Replace local passwords with server-side Google OIDC ID token verification and rotating httpOnly refresh cookies.",
+      "Guarantee strict per-user tenant isolation in both PostgreSQL queries and S3 key prefixes.",
+      "Prevent quota bypasses and orphaned S3 objects during concurrent or failing uploads.",
+      "Support nested folder hierarchies, rich inline previews (images, PDFs, audio, video, code/text), and storage analytics.",
+    ],
+    architecture: {
+      summary:
+        "Nginx reverse proxy serves the compiled React/TypeScript Vite SPA and proxies /api/* and /health/ to Gunicorn-backed Django. Django connects to private encrypted AWS RDS PostgreSQL (SSL required) and streams objects to a private S3 bucket via boto3 using the EC2 IAM role.",
+      nodes: [
+        {
+          layer: "Client SPA",
+          name: "React 18 + TS + shadcn/ui",
+          detail: "TanStack Query, Recharts analytics, drag-and-drop multi-upload",
+        },
+        {
+          layer: "Edge & Auth",
+          name: "Nginx + Google OIDC + JWT",
+          detail: "15m in-memory access token, httpOnly rotating refresh cookie",
+        },
+        {
+          layer: "Backend API",
+          name: "Django / DRF (5 Modules)",
+          detail: "common, accounts, folders, files, storage (boto3 S3StorageService)",
+        },
+        {
+          layer: "AWS Storage",
+          name: "Private S3 + RDS PostgreSQL",
+          detail: "AES-256 S3 (no public access), encrypted db.t3.micro RDS (SSL)",
+        },
+      ],
+      flows: [
+        "Auth: Browser receives Google OIDC ID token -> Django verifies signature, audience, issuer, expiry & email_verified via google-auth -> issues 15m JWT in memory + httpOnly rotating refresh cookie.",
+        "Upload: Request sanitizes filename -> validates extension/MIME/Pillow image integrity (50 MB cap) -> locks UserProfile with select_for_update() -> uploads to S3 users/{user_id}/{file_uuid}/{name} -> commits metadata (compensating delete_object on DB error).",
+        "Download & Preview: Generates 120s SigV4 presigned GET URLs for native media/PDF viewing; streams text/code safely through Django /content/ without requiring S3 CORS.",
+      ],
+    },
+    keyFeatures: [
+      "Server-side Google OIDC authentication (google-auth verify_oauth2_token) with unusable local passwords and rotating blacklisted SimpleJWT refresh tokens.",
+      "Private AES-256 Amazon S3 storage with all public access blocked, per-user tenant prefixes, SHA-256 integrity checksums, and 120-second SigV4 presigned URLs.",
+      "Hierarchical nested folders with breadcrumbs, duplicate checks per parent, cycle prevention, and transactional recursive deletion.",
+      "File explorer with grid/list views, search, sorting, category filters, drag-and-drop uploads, and inline image/PDF/audio/video/code previews.",
+      "Storage analytics dashboard showing quota consumption, file-type distribution charts (Recharts), and largest-file cleanup.",
+      "Upload hardening blocking executable extensions (.exe, .bat, .ps1, .msi, .dll), preventing path traversal, and validating raster images with Pillow.",
+      "Terraform IaC (infra/main.tf) managing EC2 t3.micro, encrypted RDS PostgreSQL (db.t3.micro), S3 encryption & public-access block, IAM role, and VPC SGs.",
+      "Zero S3 CORS surface: uploads stream via Django and text previews proxy through /api/files/{id}/content/.",
+    ],
+    implementation: [
+      "IAM-Only S3 Access (storage/): Uses boto3's default credential chain so production containers inherit temporary credentials from project-ec2-profile via IMDSv2, while local Docker Compose switches cleanly to LocalStack S3.",
+      "Atomic Quota & Compensating Rollback (files/): Acquires row locks via UserProfile.objects.select_for_update() inside a transaction before updating storage_used_bytes. If PostgreSQL persistence fails after put_object succeeds, a compensating delete_object removes the orphaned S3 blob.",
+      "Strict Tenant Isolation: Every FolderViewSet, FileViewSet, and StorageSummaryView filters by owner=request.user and returns 404 on cross-tenant UUIDs to prevent ID enumeration; raw S3 keys are excluded from list serializers.",
+      "Infrastructure Isolation (infra/main.tf): RDS security group permits port 5432 solely from the EC2 security group with publicly_accessible = false, storage_encrypted = true, and POSTGRES_SSLMODE=require.",
+    ],
+    databaseDesign: {
+      engine: "AWS RDS PostgreSQL (db.t3.micro, encrypted gp3, SSL required)",
+      notes:
+        "UUID primary keys across all domain tables prevent sequential ID guessing and decouple S3 object paths from database integer sequences.",
+      tables: [
+        {
+          name: "accounts_user / accounts_userprofile",
+          columns: "id UUID PK, email (unique), google_sub (unique), storage_quota_bytes, storage_used_bytes",
+          constraints: "Unusable password surface; row-locked during quota updates",
+        },
+        {
+          name: "folders_folder",
+          columns: "id UUID PK, owner_id FK, parent_id (nullable self-FK), name, timestamps",
+          constraints: "Unique constraint on (owner, parent, name); cycle check on move",
+        },
+        {
+          name: "files_fileitem",
+          columns: "id UUID PK, owner_id FK, folder_id FK, original_name, sanitized_name, s3_key (unique), size_bytes, mime_type, checksum_sha256",
+          constraints: "Strict owner filter; internal s3_key hidden from list endpoints",
+        },
+      ],
+    },
+    challenges: [
+      "Private S3 Without CORS Policy: The Terraform S3 bucket blocks all public access and has no CORS rules. Solved by streaming uploads through Django, serving media/PDFs via native presigned GET URLs, and proxying text/code previews server-side.",
+      "Preventing Quota Overruns & Orphaned Blobs: Handled concurrent uploads with select_for_update() on UserProfile and compensating S3 delete_object cleanup if DB writes fail after upload.",
+      "Token Theft Mitigation: Kept 15-minute access tokens exclusively in JavaScript memory (never localStorage) and stored rotating refresh tokens inside httpOnly, SameSite=Lax cookies.",
+    ],
+    testingQa: [
+      "18 pytest-django tests across test_auth.py, test_files_and_storage.py, and test_folders.py verifying Google OIDC checks, tenant isolation, folder cycle prevention, quota locking, and S3 upload/rollback flows.",
+      "TypeScript strict checks (tsc --noEmit), ESLint, and Vite production build configured in frontend/package.json.",
+      "Live deployment verified on https://filevaultec2.duckdns.org/dashboard, /api/docs/, and /health/ (all returning HTTP 200).",
+    ],
+    terminalDemo: {
+      title: "Terraform AWS Topology & Live Endpoint Verification",
+      command: "curl -s https://filevaultec2.duckdns.org/health/",
+      output: [
+        "HTTP/2 200 OK  |  https://filevaultec2.duckdns.org/dashboard",
+        "HTTP/2 200 OK  |  https://filevaultec2.duckdns.org/api/docs/  (OpenAPI UI)",
+        "HTTP/2 200 OK  |  https://filevaultec2.duckdns.org/health/",
+        "",
+        "Terraform Stack (ap-south-1): infra/main.tf",
+        "  • EC2 t3.micro (IAM profile -> project-ec2-s3-role, IMDSv2)",
+        "  • S3 private bucket (AES-256, public access blocked, 120s presigned GET)",
+        "  • RDS PostgreSQL db.t3.micro (encrypted gp3, private SG, SSL required)",
+      ],
+    },
+  },
+  {
+    slug: "infrawatch",
+    number: "04",
+    category: "Infrastructure",
+    indexBadge: "Live on AWS",
+    domainLabel: "Observability & CI/CD",
+    indexTag: "AWS Live",
+    indexTitle: "04 / InfraWatch (URL Shortener)",
+    indexSummary:
+      "FastAPI URL shortener on AWS EC2 with Prometheus, Grafana, Terraform, Ansible & Jenkins.",
+    metaRight: "FastAPI · Prom · Grafana",
+    title: "InfraWatch — URL Shortener & Monitoring Platform",
+    shortTitle: "InfraWatch",
+    tagline:
+      "Automated AWS deployment and observability platform wrapping a FastAPI + PostgreSQL URL shortener with Prometheus metrics, Grafana dashboards, Terraform, Ansible, and Jenkins.",
+    summary:
+      "End-to-end DevOps and backend project deployed on AWS EC2 (t3.small, ap-south-1) combining a FastAPI + SQLAlchemy 2.x + PostgreSQL URL shortener with atomic click updates, low-cardinality Prometheus metrics, 3 Grafana dashboards, 6 alert rules, Terraform IaC, Ansible roles, and a 6-stage Jenkins CI/CD pipeline.",
+    techStack: [
+      "FastAPI",
+      "PostgreSQL",
+      "Prometheus",
+      "Grafana",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "Docker",
+      "SQLAlchemy 2.x",
+      "pytest",
+    ],
+    highlights: [
+      "Atomic SQL UPDATE ... RETURNING click counter (race-condition free)",
+      "Low-cardinality Prometheus /metrics with 6 alert rules & Node Exporter",
+      "3 provisioned Grafana dashboards (kept private via localhost binding)",
+      "Terraform VPC/EC2/IAM + 3 Ansible roles + 6-stage Jenkins pipeline",
+    ],
+    githubUrl: "https://github.com/siddharthghode/infrawatch-monitoring",
+    liveUrl: "https://urlshortnerec2.duckdns.org/",
+    secondaryLiveUrls: [
+      {
+        label: "FastAPI Docs",
+        url: "https://urlshortnerec2.duckdns.org/docs",
+      },
+      {
+        label: "Health Endpoint",
+        url: "https://urlshortnerec2.duckdns.org/health",
+      },
+    ],
+    screenshot: null,
+    overview:
+      "InfraWatch pairs a lightweight, production-minded FastAPI URL shortener (REST API + built-in web UI) with a full AWS deployment and monitoring lifecycle. Infrastructure is provisioned via Terraform inside a custom VPC (10.0.0.0/16), configured via Ansible roles, deployed through a 6-stage Jenkins CI/CD pipeline, and monitored using Prometheus, Node Exporter, and 3 provisioned Grafana dashboards.",
+    problemStatement:
+      "Toy URL shorteners break under concurrency (lost click increments), risk short-code collisions, and ship without observability or repeatable infrastructure. Naively labeling Prometheus metrics with raw URLs or short codes also causes high-cardinality time-series explosions.",
+    goals: [
+      "Guarantee race-condition-free click tracking and collision-safe short-code generation in PostgreSQL.",
+      "Expose clean low-cardinality Prometheus metrics without leaking raw short codes or target URLs.",
+      "Keep monitoring consoles (Grafana) off the public internet using localhost-only binding.",
+      "Automate infrastructure provisioning (Terraform), server setup (Ansible), and container delivery (Jenkins).",
+      "Verify health, DB failure handling, redirects, UI, and metric hygiene via automated pytest suites.",
+    ],
+    architecture: {
+      summary:
+        "FastAPI + Uvicorn serves the web UI, REST API, /health DB probe, and /metrics exposition endpoint over SQLAlchemy 2.x and PostgreSQL. Prometheus scrapes both the app and Node Exporter, evaluating 6 alert rules visualized in 3 private Grafana dashboards.",
+      nodes: [
+        {
+          layer: "API & UI",
+          name: "FastAPI + Uvicorn",
+          detail: "HTTP middleware, Pydantic v2 validation, /health & /metrics",
+        },
+        {
+          layer: "Persistence",
+          name: "SQLAlchemy 2.x + PostgreSQL",
+          detail: "Atomic UPDATE ... RETURNING clicks, unique short_code constraint",
+        },
+        {
+          layer: "Observability",
+          name: "Prometheus + Grafana + Node Exp.",
+          detail: "3 dashboards, 6 alert rules, low-cardinality route templates",
+        },
+        {
+          layer: "IaC & CI/CD",
+          name: "Terraform + Ansible + Jenkins",
+          detail: "Custom VPC (10.0.0.0/16), 3 Ansible roles, 6-stage pipeline",
+        },
+      ],
+      flows: [
+        "Shorten Flow: POST /api/v1/urls validates HTTP/HTTPS URL -> generates cryptographic alphanumeric code (secrets.choice) -> retries on IntegrityError -> increments URLS_SHORTENED_TOTAL.",
+        "Redirect Flow: GET /{short_code} executes single atomic UPDATE shortened_urls SET click_count = click_count + 1 ... RETURNING original_url -> returns HTTP 307 redirect.",
+        "Monitoring & Alerts: Prometheus scrapes /metrics using route-template labels (/{short_code}) and Node Exporter host telemetry -> triggers 6 alert rules (ApplicationDown, HighCPUUsage, HighHTTP5xxRate, etc.).",
+      ],
+    },
+    keyFeatures: [
+      "URL shortening web UI and REST API (POST /api/v1/urls, paginated GET /api/v1/urls, HTTP 307 GET /{short_code}).",
+      "Atomic click counter updates via single SQL UPDATE ... RETURNING preventing concurrent lost updates.",
+      "Collision-safe short codes generated with secrets.choice inside an IntegrityError retry loop.",
+      "Route-ordering hygiene registering /health, /metrics, /favicon.ico (204), and /api/v1/urls ahead of /{short_code}.",
+      "Low-cardinality Prometheus metrics tracking request counts, latency histograms, URL creations, and redirect statuses.",
+      "3 provisioned Grafana dashboards (infrastructure.json, application.json, prometheus.json) bound strictly to localhost for SSH-tunneled operator access.",
+      "6 Prometheus alert rules: ApplicationDown, NodeExporterDown, HighCPUUsage, HighMemoryUsage, HighDiskUsage, HighHTTP5xxRate.",
+      "Terraform VPC/EC2/IAM stack, 3 Ansible roles (common, deployment, docker), and 6-stage Jenkins CI/CD pipeline with health checks.",
+    ],
+    implementation: [
+      "Concurrency & Error Hygiene (app/services/url_service.py): Eliminated read-modify-write click races by combining click increment and URL lookup into a single PostgreSQL UPDATE ... RETURNING statement. Startup validates config fail-fast via pydantic-settings.",
+      "Prometheus Cardinality Protection (app/core/metrics.py): HTTP middleware maps matched requests to FastAPI route templates (/{short_code}) rather than raw request paths so user-generated codes never blow up metric cardinality.",
+      "Automated Provisioning & Delivery: Terraform creates VPC 10.0.0.0/16, security group, IAM profile, and EC2 t3.small host; Ansible installs Docker and deploys services via 3 roles; Jenkins executes Checkout -> Test -> Docker Build -> Docker Push -> Deploy -> Health Check.",
+    ],
+    databaseDesign: {
+      engine: "PostgreSQL (SQLAlchemy 2.x ORM + psycopg 3)",
+      notes:
+        "Minimal single-table relational schema tuned for fast indexed short-code lookups, atomic updates, and paginated analytics listing.",
+      tables: [
+        {
+          name: "shortened_urls",
+          columns: "id PK, short_code (unique, indexed), original_url, click_count, created_at, updated_at",
+          constraints: "Unique constraint on short_code backs collision retry loop; atomic click_count increment",
+        },
+      ],
+    },
+    challenges: [
+      "Concurrent Click Tracking: Separate SELECT + UPDATE statements lose clicks under parallel redirects. Replaced with atomic UPDATE ... RETURNING.",
+      "Metric Cardinality Risk: Raw path labels in HTTP middleware create unbounded Prometheus series. Normalized to route templates.",
+      "Hardening Monitoring Access: Kept Grafana bound exclusively to loopback (127.0.0.1) so dashboards remain accessible only to authorized operators via private tunneling rather than exposing port 3000 publicly.",
+    ],
+    testingQa: [
+      "15 pytest tests across test_health.py, test_metrics.py, test_ui.py, and test_urls.py using httpx and isolated PostgreSQL fixtures.",
+      "Verifies fail-fast config validation, /health 200/503 DB probes, Prometheus label hygiene, collision handling, atomic click increments, and pagination.",
+      "Live deployment verified at https://urlshortnerec2.duckdns.org/, /docs, and /health (all returning HTTP 200).",
+    ],
+    terminalDemo: {
+      title: "6-Stage Jenkins Pipeline & Observability Checks",
+      command: "curl -s https://urlshortnerec2.duckdns.org/health",
+      output: [
+        "HTTP/2 200 OK  |  https://urlshortnerec2.duckdns.org/       (Web UI)",
+        "HTTP/2 200 OK  |  https://urlshortnerec2.duckdns.org/docs   (FastAPI Docs)",
+        "HTTP/2 200 OK  |  https://urlshortnerec2.duckdns.org/health",
+        '{"status":"healthy","database":"connected"}',
+        "",
+        "Prometheus Alerts (6): ApplicationDown | NodeExporterDown | HighCPUUsage",
+        "                       HighMemoryUsage | HighDiskUsage | HighHTTP5xxRate",
+        "Grafana Dashboards (3): infrastructure | application | prometheus (private)",
+      ],
+    },
+  },
+  {
+    slug: "portpilot",
+    number: "05",
     category: "Systems & CLI",
     indexBadge: "CLI & Daemon",
     domainLabel: "Linux Systems",
     indexTag: "Daemon",
-    indexTitle: "02 / PortPilot",
+    indexTitle: "05 / PortPilot",
     indexSummary:
       "Linux kernel socket inspector & /proc process daemon for safe port conflict resolution.",
     metaRight: "POSIX Compliant",
@@ -342,12 +802,12 @@ export const PROJECTS = [
   },
   {
     slug: "portfoliohub",
-    number: "03",
+    number: "06",
     category: "Backend & Full-Stack",
     indexBadge: "Service API",
     domainLabel: "Auth & Sessions",
     indexTag: "Service",
-    indexTitle: "03 / PortfolioHub API",
+    indexTitle: "06 / PortfolioHub API",
     indexSummary:
       "13 DRF endpoints with SHA-256 stateful JWT sessions, device tracking, and audit logs.",
     metaRight: "REST & JWT",
@@ -490,12 +950,12 @@ export const PROJECTS = [
   },
   {
     slug: "kubepulse",
-    number: "04",
+    number: "07",
     category: "Infrastructure",
     indexBadge: "Infrastructure",
     domainLabel: "Orchestration & Hardening",
     indexTag: "K8s Suite",
-    indexTitle: "04 / KubePulse",
+    indexTitle: "07 / KubePulse",
     indexSummary:
       "48 Kubernetes manifests, Helm charts, Kustomize overlays, and zero-trust pod security.",
     metaRight: "48 K8s Manifests",
@@ -818,6 +1278,60 @@ export const ENGINEERING_DIAGRAMS = [
       },
     ],
   },
+  {
+    id: "cloudnotify-ses-ws",
+    title: "Async SES Delivery & Live WebSocket Stream",
+    source: "CloudNotify · Celery + Redis + Channels",
+    steps: [
+      {
+        label: "API Ingest",
+        detail: "POST /api/events/ with SHA-256 X-API-Key & idempotency check",
+        tone: "default",
+      },
+      {
+        label: "Redis / Celery",
+        detail: "Persist Event in Postgres -> enqueue task on Redis db0",
+        tone: "primary",
+      },
+      {
+        label: "Amazon SESv2",
+        detail: "Worker calls boto3 SES via IAM role (IMDSv2 hop=2) w/ retries",
+        tone: "default",
+      },
+      {
+        label: "WS Broadcast",
+        detail: "Push PENDING -> PROCESSING -> SENT/FAILED via Channels db3",
+        tone: "success",
+      },
+    ],
+  },
+  {
+    id: "filevault-s3-quota",
+    title: "Atomic Quota Lock & Private S3 Upload",
+    source: "FileVault · files/ & infra/main.tf",
+    steps: [
+      {
+        label: "OIDC Auth",
+        detail: "Google ID token verified -> 15m in-memory JWT + httpOnly cookie",
+        tone: "default",
+      },
+      {
+        label: "Quota Lock",
+        detail: "select_for_update() on UserProfile + Pillow & MIME checks",
+        tone: "primary",
+      },
+      {
+        label: "Private S3",
+        detail: "AES-256 put_object via IAM role; rollback delete on DB error",
+        tone: "danger",
+      },
+      {
+        label: "Presigned URL",
+        detail: "Serve media/PDFs via 120s SigV4 GET URL (zero S3 CORS)",
+        tone: "success",
+      },
+    ],
+  },
 ];
 
 export const TECHNICAL_SKILLS = [
@@ -894,14 +1408,20 @@ export const TECHNICAL_SKILLS = [
     category: "DevOps & Deployment",
     icon: "cloud",
     items: [
+      "AWS (EC2, RDS, S3, SES, IAM, VPC)",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
       "Docker",
       "Docker Compose",
+      "Prometheus",
+      "Grafana",
+      "Caddy",
       "Nginx",
       "Gunicorn",
+      "Celery",
       "GitHub Actions",
       "CI/CD Pipelines",
-      "Render",
-      "Supabase",
       "Linux Server Admin",
       "Multi-stage Builds",
     ],

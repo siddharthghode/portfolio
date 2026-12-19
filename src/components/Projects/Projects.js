@@ -83,8 +83,8 @@ function Projects({ standalone = false }) {
               featured={selectedCategory === "All" && index === 0}
               wide={
                 selectedCategory === "All" &&
-                filteredProjects.length >= 4 &&
-                index === 3
+                filteredProjects.length % 2 === 0 &&
+                index === filteredProjects.length - 1
               }
             />
           ))}

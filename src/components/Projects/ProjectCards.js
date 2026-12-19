@@ -309,12 +309,16 @@ function ProjectCard({ project, featured = false, wide = false }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-primary hover:text-accent-hover font-medium"
+            className="inline-flex items-center gap-1.5 text-primary hover:text-accent-hover font-medium"
           >
+            <span
+              className="inline-block w-1.5 h-1.5 rounded-full bg-[#10b981]"
+              aria-hidden="true"
+            />
+            <span>Live</span>
             <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
               open_in_new
             </span>
-            <span>Live</span>
           </a>
         )}
       </div>
