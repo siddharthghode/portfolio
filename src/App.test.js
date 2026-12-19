@@ -123,6 +123,14 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getByRole("heading", { name: "Core Engineering Concepts" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Security & DevSecOps" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /Security Posture & DevSecOps Stack/i,
+      })
+    ).toBeInTheDocument();
   });
 
   test("navigates to dedicated project case study page with all sections", () => {

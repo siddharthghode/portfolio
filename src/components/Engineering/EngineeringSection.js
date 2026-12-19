@@ -5,6 +5,7 @@ import {
   ENGINEERING_DIAGRAMS,
 } from "../../data/portfolioData";
 import BranchedMenu from "../BranchedMenu/BranchedMenu";
+import SecurityShowcase from "./SecurityShowcase";
 
 function toneStyles(tone) {
   if (tone === "primary")
@@ -197,6 +198,8 @@ function EngineeringSection({ standalone = false }) {
             </div>
           </div>
         </div>
+
+        <SecurityShowcase />
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React from "react";
-import { FaMapMarkerAlt, FaCloud, FaServer, FaGraduationCap } from "react-icons/fa";
+import { FaMapMarkerAlt, FaCloud, FaShieldAlt, FaServer, FaGraduationCap } from "react-icons/fa";
 import { ABOUT_DATA, HERO_STATS, PROFILE } from "../../data/portfolioData";
 import Github from "./Github";
 import SkillsSection from "../Skills/SkillsSection";
@@ -7,6 +7,7 @@ import SkillsSection from "../Skills/SkillsSection";
 const FACT_ICONS = [
   { Icon: FaMapMarkerAlt, color: "#E11D48", bg: "bg-rose-50", border: "border-rose-200" },
   { Icon: FaCloud, color: "#0284C7", bg: "bg-sky-50", border: "border-sky-200" },
+  { Icon: FaShieldAlt, color: "#E11D48", bg: "bg-rose-50", border: "border-rose-200" },
   { Icon: FaServer, color: "#6D28D9", bg: "bg-violet-50", border: "border-violet-200" },
   { Icon: FaGraduationCap, color: "#059669", bg: "bg-emerald-50", border: "border-emerald-200" },
 ];
