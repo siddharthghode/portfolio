@@ -15,36 +15,35 @@ import ContactSection from "./components/Contact/ContactSection";
 import Resume from "./components/Resume/ResumeNew";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import FluxLines from "./components/FluxLines/FluxLines";
+import ParticleRays from "./components/ParticleRays/ParticleRays";
 
 function App() {
   return (
     <Router>
-      <div className="relative bg-surface-canvas text-text-primary antialiased selection:bg-accent-tint selection:text-primary min-h-screen flex flex-col">
+      <div className="relative ambient-mesh text-slate-900 antialiased selection:bg-violet-100 selection:text-violet-800 min-h-screen flex flex-col">
         <div
-          className="pointer-events-none fixed inset-0 z-0"
+          className="pointer-events-none fixed inset-0 z-0 opacity-65"
           aria-hidden="true"
         >
-          <FluxLines
-            colors={["#5b3bbe", "#7456d8", "#9076e8"]}
-            glow={1.6}
-            rimWidth={0.2}
-            lineWidth={1}
-            flowDirection="down"
-            mouseInteraction
-            clickSwirl
-            speed={0.45}
-            scale={1.6}
-            turbulence={1}
-            fluidity={0.1}
-            sharpness={2.5}
-            shimmer={1.5}
-            mouseStrength={1}
-            mouseRadius={0.35}
-            opacity={0.28}
+          <ParticleRays
+            color="#6366f1"
+            particleColor="#06b6d4"
+            intensity={0.42}
+            spread={1.35}
+            length={1.15}
+            originX={0.5}
+            angle={0}
+            rayCount={14}
+            particleCount={6500}
+            particleSize={1.05}
+            speed={0.55}
+            sparkle={0.9}
+            hoverRadius={0.18}
+            rippleStrength={0.75}
+            rippleSpeed={0.95}
             intro
+            introDuration={1.4}
             lightMode
-            transparent
           />
         </div>
         <Navbar />

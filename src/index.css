@@ -7,29 +7,79 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: #ffffff;
-    color: #171717;
+    background-color: #f8fafc;
+    color: #0f172a;
     font-family: "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #f8f8fc;
+    background: #f1f5f9;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #eaeaea;
-    border-radius: 3px;
+    background: linear-gradient(180deg, #8b5cf6, #0ea5e9);
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #d4d4d8;
+    background: linear-gradient(180deg, #6d28d9, #0284c7);
+  }
+}
+
+.ambient-mesh {
+  background:
+    radial-gradient(at 8% 12%, rgba(99, 102, 241, 0.14) 0px, transparent 42%),
+    radial-gradient(at 92% 8%, rgba(14, 165, 233, 0.15) 0px, transparent 40%),
+    radial-gradient(at 82% 52%, rgba(16, 185, 129, 0.1) 0px, transparent 42%),
+    radial-gradient(at 15% 78%, rgba(244, 63, 94, 0.09) 0px, transparent 44%),
+    radial-gradient(at 55% 96%, rgba(245, 158, 11, 0.09) 0px, transparent 40%),
+    #f8fafc;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #5b3bbe 0%, #0284c7 48%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.tech-marquee-wrapper:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
   }
 }
 

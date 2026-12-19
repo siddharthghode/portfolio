@@ -1,102 +1,98 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { FaGithub, FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
 import DemoCredentialsBox from "./DemoCredentialsBox";
+import { TechBadge, getCategoryTheme } from "../TechIcon/TechIcon";
 
 function ProjectCard({ project, featured = false, wide = false }) {
+  const theme = getCategoryTheme(project.category);
+
   if (featured) {
     return (
       <article
         aria-labelledby={`project-title-${project.slug}`}
-        className="md:col-span-2 bg-surface-card rounded-lg border border-border-subtle p-5 lg:p-6 shadow-xs hover:border-border-strong transition-all"
+        className={`md:col-span-2 glass-card rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all ${theme.ring}`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className={`h-1.5 w-full ${theme.bar}`} />
+        <div className="p-5 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col items-start">
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="px-2 py-0.5 rounded bg-accent-tint text-primary font-mono text-[10px] font-semibold uppercase tracking-wider">
+              <span
+                className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-semibold uppercase tracking-wider ${theme.softBg} ${theme.softText} ${theme.softBorder}`}
+              >
                 {project.indexBadge || "Featured Architecture"}
               </span>
-              <span className="font-mono text-xs text-text-muted">
+              <span className="font-mono text-xs text-slate-500">
                 • {project.domainLabel || project.category}
               </span>
+              {project.liveUrl && (
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 font-mono text-[10px] font-semibold text-emerald-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  LIVE ON AWS
+                </span>
+              )}
             </div>
 
             <h3
               id={`project-title-${project.slug}`}
-              className="text-xl sm:text-2xl font-bold text-text-primary mb-2"
+              className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 tracking-tight"
             >
               <Link
                 to={`/projects/${project.slug}`}
-                className="hover:text-primary transition-colors"
+                className="hover:text-violet-700 transition-colors"
               >
                 {project.title}
               </Link>
             </h3>
 
-            <p className="font-mono text-xs text-primary mb-4 font-medium">
+            <p className="font-mono text-xs text-violet-700 mb-4 font-semibold">
               {project.tagline}
             </p>
 
-            <div className="p-3.5 rounded bg-surface-subtle border border-border-subtle w-full mb-4">
-              <span className="font-mono text-[11px] font-semibold text-text-primary block mb-1">
-                CHALLENGE &amp; EXECUTION:
+            <div className="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-violet-50/40 border border-slate-200/80 w-full mb-4">
+              <span className="font-mono text-[10px] uppercase tracking-wider font-bold text-slate-700 block mb-1">
+                Challenge &amp; Execution
               </span>
-              <p className="text-xs text-text-muted leading-relaxed m-0">
+              <p className="text-xs text-slate-600 leading-relaxed m-0">
                 {project.summary}
               </p>
             </div>
 
             <div className="flex flex-wrap gap-1.5 mb-6" aria-label="Technologies used">
               {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary"
-                >
-                  {tech}
-                </span>
+                <TechBadge key={tech} label={tech} />
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
               <Link
                 to={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 text-primary hover:text-accent-hover font-medium"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold hover:shadow-md transition-all"
               >
                 <span>Read Case Study</span>
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  arrow_forward
-                </span>
+                <FaArrowRight size={11} aria-hidden="true" />
               </Link>
               {project.githubUrl && (
-                <>
-                  <span className="text-border-strong">/</span>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-text-primary hover:text-primary font-medium"
-                  >
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      code
-                    </span>
-                    <span>GitHub Repo</span>
-                  </a>
-                </>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-400 font-semibold transition-colors"
+                >
+                  <FaGithub size={13} aria-hidden="true" />
+                  <span>GitHub Repo</span>
+                </a>
               )}
               {project.liveUrl && (
-                <>
-                  <span className="text-border-strong">/</span>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-primary hover:text-accent-hover font-medium"
-                  >
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      open_in_new
-                    </span>
-                    <span>Live Demo</span>
-                  </a>
-                </>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-semibold transition-colors"
+                >
+                  <FaExternalLinkAlt size={10} aria-hidden="true" />
+                  <span>Live Demo</span>
+                </a>
               )}
             </div>
             {project.demoCredentials && (
@@ -106,15 +102,20 @@ function ProjectCard({ project, featured = false, wide = false }) {
 
           {/* Terminal Preview / Benchmark snippet */}
           {project.terminalDemo && (
-            <div className="lg:col-span-5 bg-surface-subtle rounded border border-border-subtle p-4 font-mono text-xs w-full">
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-border-subtle text-[11px] text-text-muted">
-                <span className="truncate pr-2">{project.terminalDemo.title}</span>
-                <span className="text-[#10b981] font-semibold shrink-0">
-                  PASS (173 tests)
+            <div className="lg:col-span-5 rounded-xl overflow-hidden border border-slate-800 bg-slate-950 font-mono text-xs w-full shadow-lg">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                  <span className="truncate ml-1.5">{project.terminalDemo.title}</span>
+                </div>
+                <span className="text-emerald-400 font-semibold shrink-0 ml-2">
+                  PASS (173)
                 </span>
               </div>
-              <div className="space-y-1.5 text-[11px] text-text-primary">
-                <div className="text-text-muted break-all">
+              <div className="p-4 space-y-1.5 text-[11px]">
+                <div className="text-sky-400 break-all">
                   $ {project.terminalDemo.command}
                 </div>
                 {project.terminalDemo.output.map((line, i) => (
@@ -122,22 +123,22 @@ function ProjectCard({ project, featured = false, wide = false }) {
                     key={i}
                     className={
                       line.includes("PASS") || line.includes("passed") || line.includes("84%")
-                        ? "text-text-primary font-medium"
-                        : "text-text-muted"
+                        ? "text-emerald-300 font-medium"
+                        : "text-slate-300"
                     }
                   >
                     {line || "\u00A0"}
                   </div>
                 ))}
-                <div className="mt-3 p-2.5 rounded bg-white border border-border-subtle">
-                  <div className="text-[10px] text-text-muted uppercase">
-                    Coverage &amp; Security
+                <div className="mt-3 p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <div className="text-[10px] text-slate-400 uppercase tracking-wider">
+                    Coverage &amp; Security Gate
                   </div>
                   <div className="flex justify-between items-center mt-1 text-[11px]">
-                    <span>
-                      Pytest: <strong className="text-text-primary">84% coverage</strong>
+                    <span className="text-slate-300">
+                      Pytest: <strong className="text-white">84% cov</strong>
                     </span>
-                    <span className="text-[#10b981] font-semibold">
+                    <span className="text-emerald-400 font-semibold">
                       Bandit: 0 issues
                     </span>
                   </div>
@@ -154,46 +155,44 @@ function ProjectCard({ project, featured = false, wide = false }) {
     return (
       <article
         aria-labelledby={`project-title-${project.slug}`}
-        className="md:col-span-2 bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs hover:border-border-strong transition-all"
+        className={`md:col-span-2 glass-card rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition-all ${theme.ring}`}
       >
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div className={`h-1 w-full ${theme.bar}`} />
+        <div className="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle text-text-muted font-mono text-[10px] uppercase">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span
+                className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] uppercase font-semibold ${theme.softBg} ${theme.softText} ${theme.softBorder}`}
+              >
                 {project.indexBadge || project.category}
               </span>
-              <span className="font-mono text-xs text-text-muted">
+              <span className="font-mono text-xs text-slate-500">
                 • {project.domainLabel || project.metaRight}
               </span>
             </div>
 
             <h3
               id={`project-title-${project.slug}`}
-              className="text-lg font-bold text-text-primary mb-1"
+              className="text-lg font-bold text-slate-900 mb-1"
             >
               <Link
                 to={`/projects/${project.slug}`}
-                className="hover:text-primary transition-colors"
+                className="hover:text-violet-700 transition-colors"
               >
                 {project.title}
               </Link>
             </h3>
 
-            <p className="font-mono text-xs text-primary mb-3 font-medium">
+            <p className="font-mono text-xs text-violet-700 mb-3 font-medium">
               {project.tagline}
             </p>
-            <p className="text-xs text-text-muted leading-relaxed mb-4">
+            <p className="text-xs text-slate-600 leading-relaxed mb-4">
               {project.summary}
             </p>
 
             <div className="flex flex-wrap gap-1.5" aria-label="Technologies used">
               {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary"
-                >
-                  {tech}
-                </span>
+                <TechBadge key={tech} label={tech} />
               ))}
             </div>
           </div>
@@ -201,23 +200,19 @@ function ProjectCard({ project, featured = false, wide = false }) {
           <div className="md:col-span-4 flex flex-wrap md:justify-end gap-2.5">
             <Link
               to={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary-container text-on-primary font-mono text-xs hover:bg-accent-hover transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-sky-500 text-white font-mono text-xs font-semibold hover:shadow-md transition-all"
             >
               <span>Read Case Study</span>
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                arrow_forward
-              </span>
+              <FaArrowRight size={11} aria-hidden="true" />
             </Link>
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-subtle border border-border-subtle font-mono text-xs text-text-primary hover:border-primary hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-200 font-mono text-xs text-slate-800 hover:border-slate-400 transition-colors"
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                  code
-                </span>
+                <FaGithub size={13} aria-hidden="true" />
                 <span>View Repository</span>
               </a>
             )}
@@ -230,76 +225,75 @@ function ProjectCard({ project, featured = false, wide = false }) {
   return (
     <article
       aria-labelledby={`project-title-${project.slug}`}
-      className="bg-surface-card rounded-lg border border-border-subtle p-6 shadow-xs hover:border-border-strong transition-all flex flex-col justify-between"
+      className={`glass-card rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-[2px] transition-all flex flex-col justify-between ${theme.ring}`}
     >
       <div>
-        <div className="flex items-center justify-between mb-3">
-          <span className="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle text-text-muted font-mono text-[10px] uppercase">
-            {project.indexBadge || project.category}
-          </span>
-          <span className="font-mono text-xs text-text-muted">
-            {project.metaRight || `PROJECT ${project.number}`}
-          </span>
-        </div>
-
-        <h3
-          id={`project-title-${project.slug}`}
-          className="text-lg font-bold text-text-primary mb-1"
-        >
-          <Link
-            to={`/projects/${project.slug}`}
-            className="hover:text-primary transition-colors"
-          >
-            {project.title}
-          </Link>
-        </h3>
-
-        <p className="font-mono text-xs text-primary mb-3 font-medium">
-          {project.tagline}
-        </p>
-
-        <p className="text-xs text-text-muted leading-relaxed mb-4">
-          {project.summary}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-5" aria-label="Technologies used">
-          {project.techStack.map((tech) => (
+        <div className={`h-1.5 w-full ${theme.bar}`} />
+        <div className="p-6 pb-4">
+          <div className="flex items-center justify-between gap-2 mb-3">
             <span
-              key={tech}
-              className="px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle font-mono text-[11px] text-text-primary"
+              className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-semibold uppercase tracking-wide ${theme.softBg} ${theme.softText} ${theme.softBorder}`}
             >
-              {tech}
+              {project.indexBadge || project.category}
             </span>
-          ))}
-        </div>
-        {project.demoCredentials && (
-          <div className="mb-4">
-            <DemoCredentialsBox credentials={project.demoCredentials} compact />
+            <span className="font-mono text-[11px] text-slate-500">
+              {project.metaRight || `PROJECT ${project.number}`}
+            </span>
           </div>
-        )}
+
+          <h3
+            id={`project-title-${project.slug}`}
+            className="text-lg font-extrabold text-slate-900 mb-1.5 tracking-tight"
+          >
+            <Link
+              to={`/projects/${project.slug}`}
+              className="hover:text-violet-700 transition-colors"
+            >
+              {project.title}
+            </Link>
+          </h3>
+
+          <p
+            className="font-mono text-xs mb-3 font-semibold"
+            style={{ color: theme.color }}
+          >
+            {project.tagline}
+          </p>
+
+          <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            {project.summary}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-4" aria-label="Technologies used">
+            {project.techStack.map((tech) => (
+              <TechBadge key={tech} label={tech} />
+            ))}
+          </div>
+          {project.demoCredentials && (
+            <div className="mb-3">
+              <DemoCredentialsBox credentials={project.demoCredentials} compact />
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="pt-3 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <div className="px-6 py-3.5 bg-slate-50/75 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         <div className="flex items-center gap-4">
           <Link
             to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1 text-primary hover:text-accent-hover font-medium"
+            className="inline-flex items-center gap-1.5 text-slate-900 hover:text-violet-700 font-semibold transition-colors"
           >
             <span>Read Case Study</span>
-            <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-              arrow_forward
-            </span>
+            <FaArrowRight size={11} aria-hidden="true" />
           </Link>
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-text-primary hover:text-primary font-medium"
+              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 font-medium transition-colors"
             >
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                code
-              </span>
+              <FaGithub size={13} aria-hidden="true" />
               <span>GitHub Repo</span>
             </a>
           )}
@@ -309,16 +303,14 @@ function ProjectCard({ project, featured = false, wide = false }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-primary hover:text-accent-hover font-medium"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-semibold transition-colors"
           >
             <span
-              className="inline-block w-1.5 h-1.5 rounded-full bg-[#10b981]"
+              className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"
               aria-hidden="true"
             />
             <span>Live</span>
-            <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-              open_in_new
-            </span>
+            <FaExternalLinkAlt size={9} aria-hidden="true" />
           </a>
         )}
       </div>

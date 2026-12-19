@@ -1,13 +1,23 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { PROFILE, PROJECTS } from "../data/portfolioData";
+import { FaGithub, FaLinkedin, FaArrowRight, FaFileAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { HERO_STATS, PROFILE, PROJECTS } from "../data/portfolioData";
+import { TechBadge, getCategoryTheme, MARQUEE_TECHS } from "./TechIcon/TechIcon";
 
 const SPECIALIZATIONS = [
-  "Backend Engineering",
-  "Python & Django",
-  "Linux & Systems Programming",
-  "Database Engineering",
-  "DevOps & Infrastructure",
+  "AWS",
+  "Terraform",
+  "Ansible",
+  "Jenkins",
+  "Docker",
+  "Kubernetes",
+  "Prometheus",
+  "Grafana",
+  "Python",
+  "Django",
+  "FastAPI",
+  "PostgreSQL",
+  "Linux",
 ];
 
 function Hero() {
@@ -17,177 +27,213 @@ function Hero() {
       aria-labelledby="hero-heading"
       className="relative w-full overflow-hidden bg-transparent"
     >
-      <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 lg:min-h-[calc(100vh-64px)] lg:flex lg:items-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-8 lg:gap-10 items-start">
-        {/* Left Column: Bio & Core Pitch */}
-        <div className="flex flex-col items-start">
-          {/* Profile Avatar */}
-          <div className="mb-5 flex items-center gap-4">
-            <div className="relative">
-              <img
-                src={PROFILE.profilePicture}
-                alt={PROFILE.name}
-                className="w-20 h-20 rounded-full object-cover border-2 border-primary/20 shadow-sm ring-4 ring-accent-tint"
-              />
-              <span
-                className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-white"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Status & Location Row */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-tint text-[11px] font-mono text-primary font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-container" aria-hidden="true" />
-              <span>{PROFILE.availability}</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-subtle border border-border-subtle text-[11px] font-mono text-text-muted">
-              <span className="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">
-                location_on
-              </span>
-              <span>{PROFILE.location}</span>
-            </div>
-          </div>
-
-          {/* Name & Primary Title */}
-          <h1
-            id="hero-heading"
-            className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-text-primary leading-tight mb-2"
-          >
-            {PROFILE.name}
-          </h1>
-          <p className="font-mono text-xs sm:text-[13px] text-primary font-medium tracking-wide uppercase mb-4">
-            {PROFILE.role}
-          </p>
-
-          {/* Core Headline Statement */}
-          <p className="max-w-[640px] text-base sm:text-lg text-text-muted leading-relaxed mb-6 font-normal">
-            {PROFILE.headline}
-          </p>
-
-          {/* Specialization Chips */}
-          <div className="flex flex-wrap gap-1.5 mb-7" aria-label="Specializations">
-            {SPECIALIZATIONS.map((item) => (
-              <span
-                key={item}
-                className="px-2.5 py-1 rounded border border-border-subtle bg-surface-subtle font-mono text-[11px] text-text-primary font-medium"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-primary-container text-on-primary text-[13px] font-medium transition-colors hover:bg-accent-hover shadow-sm"
-            >
-              <span>View Projects</span>
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                arrow_forward
-              </span>
-            </a>
-            <a
-              href={PROFILE.resumePdf}
-              download={PROFILE.resumeFileName}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-md bg-surface-card border border-border-subtle text-text-primary text-[13px] font-medium transition-colors hover:bg-surface-subtle hover:border-border-strong shadow-sm"
-            >
-              <span className="material-symbols-outlined text-[15px] text-text-muted" aria-hidden="true">
-                description
-              </span>
-              <span>Download Resume</span>
-            </a>
-            <div className="flex items-center gap-1.5 ml-1">
-              <a
-                aria-label="GitHub Profile"
-                className="w-9 h-9 rounded-md bg-surface-card border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary hover:border-border-strong hover:bg-surface-subtle transition-all"
-                href={PROFILE.github}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-              </a>
-              <a
-                aria-label="LinkedIn Profile"
-                className="w-9 h-9 rounded-md bg-surface-card border border-border-subtle flex items-center justify-center text-text-muted hover:text-text-primary hover:border-border-strong hover:bg-surface-subtle transition-all"
-                href={PROFILE.linkedin}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Interactive engineering.index Card */}
-        <aside className="w-full" aria-label="Engineering Focus Index">
-          <div className="bg-surface-card rounded-lg border border-border-subtle p-5 shadow-sm">
-            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-border-subtle">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-border-subtle" aria-hidden="true" />
-                <span className="w-2.5 h-2.5 rounded-full bg-border-subtle" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold text-text-primary">
-                  engineering.index
-                </span>
+      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 lg:pt-14 lg:pb-12">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[1.3fr_0.95fr] gap-8 lg:gap-10 items-start">
+          {/* Left Column: Identity, Pitch, Tech Stack & Actions */}
+          <div className="flex flex-col items-start">
+            <div className="flex flex-wrap items-center gap-4 mb-5">
+              <div className="relative">
+                <div className="p-[3px] rounded-full bg-gradient-to-tr from-violet-600 via-sky-500 to-emerald-400 shadow-md">
+                  <img
+                    src={PROFILE.profilePicture}
+                    alt={PROFILE.name}
+                    className="w-20 h-20 rounded-full object-cover border-2 border-white block"
+                  />
+                </div>
+                <span
+                  className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow-sm"
+                  aria-hidden="true"
+                />
               </div>
-              <span className="font-mono text-[10px] text-text-muted px-2 py-0.5 rounded bg-surface-subtle border border-border-subtle">
-                {PROJECTS.length} case studies
-              </span>
+
+              <div className="flex flex-col gap-1.5">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emerald-700 font-semibold w-fit">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>{PROFILE.availability}</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-slate-200 text-[11px] font-mono text-slate-600 w-fit">
+                  <FaMapMarkerAlt size={11} className="text-rose-500" aria-hidden="true" />
+                  <span>{PROFILE.location}</span>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-2">
-              {PROJECTS.map((project, idx) => (
-                <Link
-                  key={project.slug}
-                  to={`/projects/${project.slug}`}
-                  className="block p-2.5 rounded border border-border-subtle bg-surface-subtle hover:border-primary-container/60 hover:bg-white transition-all group"
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono mb-0.5">
-                    <span className="font-semibold text-text-primary group-hover:text-primary flex items-center gap-1.5 min-w-0 truncate">
-                      {project.liveUrl && (
-                        <span
-                          className="inline-block w-1.5 h-1.5 rounded-full bg-[#10b981] shrink-0"
-                          title="Deployed live"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="truncate">{project.indexTitle}</span>
-                    </span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
-                        idx === 0 || project.liveUrl
-                          ? "text-primary bg-accent-tint"
-                          : "text-text-muted bg-surface-card border border-border-subtle"
-                      }`}
-                    >
-                      {project.indexTag}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-text-muted font-sans leading-snug m-0 truncate">
-                    {project.indexSummary}
-                  </p>
-                </Link>
+            <h1
+              id="hero-heading"
+              className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] mb-3"
+            >
+              <span className="text-slate-900">{PROFILE.name.split(" ")[0]} </span>
+              <span className="gradient-text">{PROFILE.name.split(" ").slice(1).join(" ")}</span>
+            </h1>
+
+            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gradient-to-r from-violet-100/90 via-sky-100/90 to-emerald-100/80 border border-violet-200/70 font-mono text-xs sm:text-[13px] text-slate-800 font-semibold tracking-wide mb-4">
+              {PROFILE.role}
+            </p>
+
+            <p className="max-w-[640px] text-base sm:text-[17px] text-slate-600 leading-relaxed mb-6 font-normal">
+              {PROFILE.headline}
+            </p>
+
+            {/* Brand-colored Specialization Pills */}
+            <div className="flex flex-wrap gap-1.5 mb-7" aria-label="Specializations">
+              {SPECIALIZATIONS.map((item) => (
+                <TechBadge key={item} label={item} />
               ))}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between font-mono text-[11px] text-text-muted">
-              <span className="flex items-center gap-1.5">
-                <span className="inline-block w-2 h-2 rounded-full bg-[#10b981]" aria-hidden="true" />
-                <span>all pipelines passing</span>
-              </span>
-              <span className="text-text-primary font-medium">
-                {PROJECTS.length} repositories
-              </span>
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 mb-7">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 text-white text-[13px] font-semibold transition-all hover:shadow-lg hover:-translate-y-[1px] shadow-sm"
+              >
+                <span>View Projects</span>
+                <FaArrowRight size={12} aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.resumePdf}
+                download={PROFILE.resumeFileName}
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-white/95 border border-slate-200 text-slate-800 text-[13px] font-semibold transition-all hover:border-violet-300 hover:bg-violet-50/40 shadow-xs"
+              >
+                <FaFileAlt size={13} className="text-violet-600" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+              <div className="flex items-center gap-1.5 ml-1">
+                <a
+                  aria-label="GitHub Profile"
+                  className="w-10 h-10 rounded-lg bg-white/95 border border-slate-200 flex items-center justify-center text-slate-700 hover:text-slate-900 hover:border-slate-400 hover:-translate-y-[1px] transition-all shadow-xs"
+                  href={PROFILE.github}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <FaGithub size={17} aria-hidden="true" />
+                </a>
+                <a
+                  aria-label="LinkedIn Profile"
+                  className="w-10 h-10 rounded-lg bg-white/95 border border-slate-200 flex items-center justify-center text-[#0A66C2] hover:border-sky-300 hover:bg-sky-50 hover:-translate-y-[1px] transition-all shadow-xs"
+                  href={PROFILE.linkedin}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <FaLinkedin size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {/* Verified Metrics Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-[660px]">
+              {HERO_STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className={`p-3 rounded-xl border ${stat.bg} ${stat.border} shadow-[0_1px_2px_rgba(15,23,42,0.03)]`}
+                >
+                  <div
+                    className="font-mono text-xl font-bold leading-none mb-1"
+                    style={{ color: stat.color }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-800 leading-tight">
+                    {stat.label}
+                  </div>
+                  <div className="font-mono text-[10px] text-slate-500 mt-0.5">
+                    {stat.detail}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        </aside>
+
+          {/* Right Column: Live Deployments & Case Studies Index */}
+          <aside className="w-full" aria-label="Engineering Focus Index">
+            <div className="glass-card rounded-2xl border border-slate-200/90 overflow-hidden shadow-lg shadow-slate-200/50">
+              <div className="h-1 w-full bg-gradient-to-r from-violet-600 via-sky-500 to-emerald-400" />
+              <div className="p-4 sm:p-5">
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/80">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" aria-hidden="true" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" aria-hidden="true" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                    <span className="font-mono text-xs font-semibold text-slate-800 ml-1">
+                      deployments.index
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-200 font-semibold">
+                    {PROJECTS.length} case studies
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {PROJECTS.map((project) => {
+                    const theme = getCategoryTheme(project.category);
+                    return (
+                      <Link
+                        key={project.slug}
+                        to={`/projects/${project.slug}`}
+                        className="block p-2.5 rounded-xl border border-slate-200/80 bg-white/90 hover:border-slate-300 hover:shadow-sm hover:-translate-y-[1px] transition-all group"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs font-mono mb-0.5">
+                          <span className="font-semibold text-slate-900 group-hover:text-violet-700 flex items-center gap-2 min-w-0 truncate">
+                            <span
+                              className={`inline-block w-2 h-2 rounded-full shrink-0 ${
+                                project.liveUrl ? "bg-emerald-500" : theme.dot
+                              }`}
+                              title={project.liveUrl ? "Deployed live on AWS" : project.category}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">{project.indexTitle}</span>
+                          </span>
+                          <span
+                            className={`text-[10px] px-2 py-0.5 rounded-full shrink-0 font-semibold border ${theme.softBg} ${theme.softText} ${theme.softBorder}`}
+                          >
+                            {project.indexTag}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 font-sans leading-snug m-0 truncate pl-4">
+                          {project.indexSummary}
+                        </p>
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3.5 pt-3 border-t border-slate-200/80 flex items-center justify-between font-mono text-[11px] text-slate-600">
+                  <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                    <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span>4 AWS EC2 apps live</span>
+                  </span>
+                  <span className="text-slate-800 font-semibold">
+                    {PROJECTS.length} case studies
+                  </span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        {/* Colorful Infinite Tech Logo Marquee */}
+        <div className="mt-10 lg:mt-12 rounded-2xl border border-slate-200/80 bg-white/75 backdrop-blur-md py-3.5 px-4 overflow-hidden shadow-xs">
+          <div className="tech-marquee-wrapper overflow-hidden">
+            <div className="tech-marquee-track flex items-center gap-6 pr-6">
+              {[...MARQUEE_TECHS, ...MARQUEE_TECHS].map((tech, idx) => {
+                const Icon = tech.Icon;
+                return (
+                  <div
+                    key={`${tech.label}-${idx}`}
+                    className="inline-flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-lg bg-slate-50/90 border border-slate-200/70"
+                  >
+                    <Icon size={16} style={{ color: tech.color }} aria-hidden="true" />
+                    <span className="font-mono text-xs font-medium text-slate-700 whitespace-nowrap">
+                      {tech.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

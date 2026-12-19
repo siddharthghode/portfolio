@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import App from "./App";
 
 jest.mock("react-pdf", () => ({
@@ -22,14 +22,13 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getByRole("heading", { name: /Siddharth Ghode/i })
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/Software Engineer/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/DevOps & Software Engineer/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Pune, India/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Open to opportunities/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Open to DevOps & SWE roles/i).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("link", { name: /Download Resume/i })
     ).toHaveAttribute("download", "Siddharth_Ghode_Resume.pdf");
-    expect(document.querySelector(".flux-lines-container")).toBeInTheDocument();
-    expect(document.querySelector("canvas.flux-lines-canvas")).toBeInTheDocument();
+    expect(document.querySelector("canvas.particle-rays")).toBeInTheDocument();
   });
 
   test("renders all 7 engineering projects and supports category filtering", () => {
@@ -68,7 +67,10 @@ describe("Siddharth Ghode Portfolio", () => {
       screen.getByRole("heading", { name: /Kubepulse/i })
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Cloud & DevOps" }));
+    const filterGroup = within(
+      screen.getByRole("group", { name: /Filter projects by domain/i })
+    );
+    fireEvent.click(filterGroup.getByRole("button", { name: "Cloud & DevOps" }));
     expect(
       screen.getByRole("heading", {
         name: /CloudNotify — Multi-Tenant Notification Delivery Platform/i,
@@ -78,7 +80,7 @@ describe("Siddharth Ghode Portfolio", () => {
       screen.queryByRole("heading", { name: /PortPilot/i })
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Systems & CLI" }));
+    fireEvent.click(filterGroup.getByRole("button", { name: "Systems & CLI" }));
     expect(
       screen.getByRole("heading", {
         name: /PortPilot — Linux Port and Process Management CLI/i,
@@ -178,16 +180,14 @@ describe("Siddharth Ghode Portfolio", () => {
     expect(
       screen.getAllByText(/siddharthghode59911@gmail\.com/i).length
     ).toBeGreaterThan(0);
-    expect(document.querySelector(".flux-lines-container")).toBeInTheDocument();
-    expect(document.querySelector("canvas.flux-lines-canvas")).toBeInTheDocument();
+    expect(document.querySelector("canvas.particle-rays")).toBeInTheDocument();
   });
 
-  test("renders global FluxLines background across standalone pages", () => {
+  test("renders global ParticleRays background across standalone pages", () => {
     ["/projects", "/engineering", "/about"].forEach((route) => {
       window.history.pushState({}, "", route);
       const { unmount } = render(<App />);
-      expect(document.querySelector(".flux-lines-container")).toBeInTheDocument();
-      expect(document.querySelector("canvas.flux-lines-canvas")).toBeInTheDocument();
+      expect(document.querySelector("canvas.particle-rays")).toBeInTheDocument();
       unmount();
     });
   });
