@@ -128,7 +128,7 @@ export const PROJECTS = [
       "Hybrid book recommendation engine combining scikit-learn TF-IDF cosine similarity and interaction-weighted collaborative filtering.",
       "Redis caching via django-redis with department-scoped keys and automated invalidation on catalog imports or interactions.",
       "Database transaction locking with transaction.atomic() and select_for_update() plus database-level UniqueConstraint to eliminate double borrowing.",
-      "GitHub Actions CI/CD running Bandit AST security scans, Django migration checks, pytest with an 80% coverage gate, Docker GHCR builds, and Render deploy hooks.",
+      "GitHub Actions CI/CD and Jenkins pipeline running Bandit AST security scans, Django migration checks, pytest with an 80% coverage gate, and Docker GHCR builds for AWS EC2 Docker Compose deployment.",
     ],
     implementation: [
       "Auth & OTP Security: Password storage uses Argon2 via argon2-cffi. Email OTPs in accounts/services/otp.py hash codes using HMAC-SHA256, enforce resend cooldowns and max-attempt lockouts, and issue constant-time single-use verification tokens to prevent account enumeration.",
